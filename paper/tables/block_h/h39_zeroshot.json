@@ -1,0 +1,304 @@
+{
+  "queries": {
+    "water": [
+      "open water, a river or a lake",
+      "rivers and aquaculture ponds"
+    ],
+    "tree": [
+      "trees and forest",
+      "rubber and coffee plantations"
+    ],
+    "cropland": [
+      "cropland and agricultural fields",
+      "flooded rice paddies"
+    ],
+    "built-up": [
+      "buildings and roads of a town",
+      "dense houses of a Vietnamese town"
+    ]
+  },
+  "auc": {
+    "C1_ft/clear/generic/water": {
+      "auc": 0.8486839711165062,
+      "ci_lo": 0.7291343373473791,
+      "ci_hi": 0.9808046860222709,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "C1_ft/clear/vietnam/water": {
+      "auc": 0.9004257664055231,
+      "ci_lo": 0.8405797493781482,
+      "ci_hi": 0.9634820280478333,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "C1_ft/clear/generic/tree": {
+      "auc": 0.7349076451290828,
+      "ci_lo": 0.6670073742571458,
+      "ci_hi": 0.7897407460492168,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "C1_ft/clear/vietnam/tree": {
+      "auc": 0.6929334260447868,
+      "ci_lo": 0.6038559801653351,
+      "ci_hi": 0.7683754776725743,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "C1_ft/clear/generic/cropland": {
+      "auc": 0.7011795543905637,
+      "ci_lo": 0.6218430503760374,
+      "ci_hi": 0.7796970433706102,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "C1_ft/clear/vietnam/cropland": {
+      "auc": 0.4297431192660551,
+      "ci_lo": 0.370803712282779,
+      "ci_hi": 0.4887202859110179,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "C1_ft/clear/generic/built-up": {
+      "auc": 0.9283558563683338,
+      "ci_lo": 0.9049967226634742,
+      "ci_hi": 0.9472293299653717,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "C1_ft/clear/vietnam/built-up": {
+      "auc": 0.884101350554681,
+      "ci_lo": 0.8538641723248658,
+      "ci_hi": 0.9110271480115362,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "C1_ft/cloudy/generic/water": {
+      "auc": 0.8378084726994837,
+      "ci_lo": 0.7469279109643967,
+      "ci_hi": 0.9534123214977324,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "C1_ft/cloudy/vietnam/water": {
+      "auc": 0.85652867814867,
+      "ci_lo": 0.7986558559995014,
+      "ci_hi": 0.9264464961364517,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "C1_ft/cloudy/generic/tree": {
+      "auc": 0.6215188632149479,
+      "ci_lo": 0.5156809528068198,
+      "ci_hi": 0.720114866507989,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "C1_ft/cloudy/vietnam/tree": {
+      "auc": 0.5016581086863501,
+      "ci_lo": 0.4523234867454065,
+      "ci_hi": 0.5481167924669846,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "C1_ft/cloudy/generic/cropland": {
+      "auc": 0.8063879423328965,
+      "ci_lo": 0.7688263706076689,
+      "ci_hi": 0.8438955548389631,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "C1_ft/cloudy/vietnam/cropland": {
+      "auc": 0.6906867627785059,
+      "ci_lo": 0.6377731530735524,
+      "ci_hi": 0.751455261401272,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "C1_ft/cloudy/generic/built-up": {
+      "auc": 0.8585651313217398,
+      "ci_lo": 0.8153899323600737,
+      "ci_hi": 0.8995526183954783,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "C1_ft/cloudy/vietnam/built-up": {
+      "auc": 0.8495669495750169,
+      "ci_lo": 0.8004462207413424,
+      "ci_hi": 0.8959857391089185,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "R1_ft/clear/generic/water": {
+      "auc": 0.8529260393327059,
+      "ci_lo": 0.762166002331667,
+      "ci_hi": 0.9732196648697826,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "R1_ft/clear/vietnam/water": {
+      "auc": 0.8971610374352122,
+      "ci_lo": 0.8450365812826017,
+      "ci_hi": 0.9631548142433083,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "R1_ft/clear/generic/tree": {
+      "auc": 0.6758575809442304,
+      "ci_lo": 0.6214356579304645,
+      "ci_hi": 0.7214051349081181,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "R1_ft/clear/vietnam/tree": {
+      "auc": 0.6681821423477393,
+      "ci_lo": 0.6125264082481992,
+      "ci_hi": 0.7207559315909371,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "R1_ft/clear/generic/cropland": {
+      "auc": 0.6891245085190039,
+      "ci_lo": 0.6107578674753106,
+      "ci_hi": 0.7632321979377599,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "R1_ft/clear/vietnam/cropland": {
+      "auc": 0.5918505897771953,
+      "ci_lo": 0.5312796803626052,
+      "ci_hi": 0.6507854865813452,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "R1_ft/clear/generic/built-up": {
+      "auc": 0.8852287089574313,
+      "ci_lo": 0.8593725331962957,
+      "ci_hi": 0.9077577040412492,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "R1_ft/clear/vietnam/built-up": {
+      "auc": 0.8539626130719793,
+      "ci_lo": 0.8165642039432379,
+      "ci_hi": 0.885726398933034,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "R1_ft/cloudy/generic/water": {
+      "auc": 0.6484853840995223,
+      "ci_lo": 0.5359759051660697,
+      "ci_hi": 0.7891429329134931,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "R1_ft/cloudy/vietnam/water": {
+      "auc": 0.7409635109352822,
+      "ci_lo": 0.5665062223888458,
+      "ci_hi": 0.8535713796380758,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "R1_ft/cloudy/generic/tree": {
+      "auc": 0.6193749108543717,
+      "ci_lo": 0.5526128353562424,
+      "ci_hi": 0.6896764970825515,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "R1_ft/cloudy/vietnam/tree": {
+      "auc": 0.683573135073456,
+      "ci_lo": 0.6170805310523635,
+      "ci_hi": 0.7502828577298418,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "R1_ft/cloudy/generic/cropland": {
+      "auc": 0.5029593709043251,
+      "ci_lo": 0.4205666728240949,
+      "ci_hi": 0.5852667954425119,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "R1_ft/cloudy/vietnam/cropland": {
+      "auc": 0.4149567496723461,
+      "ci_lo": 0.3214916137995537,
+      "ci_hi": 0.5140071589334808,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "R1_ft/cloudy/generic/built-up": {
+      "auc": 0.6722924264269358,
+      "ci_lo": 0.5837911621853764,
+      "ci_hi": 0.7574066397324054,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "R1_ft/cloudy/vietnam/built-up": {
+      "auc": 0.671440184845407,
+      "ci_lo": 0.5775401391362113,
+      "ci_hi": 0.7665814375608299,
+      "n_tiles": 1440,
+      "n_pos": 533
+    }
+  },
+  "diff": {
+    "C1_ft_minus_R1_ft/clear/generic/water": {
+      "delta": -0.004242068216199768,
+      "ci_lo": -0.04656171649013042,
+      "ci_hi": 0.02998698293813711,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "C1_ft_minus_R1_ft/clear/generic/tree": {
+      "delta": 0.05905006418485237,
+      "ci_lo": -0.0010399673550708028,
+      "ci_hi": 0.10867057227773766,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "C1_ft_minus_R1_ft/clear/generic/cropland": {
+      "delta": 0.01205504587155981,
+      "ci_lo": -0.035014003241669776,
+      "ci_hi": 0.06335743703949483,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "C1_ft_minus_R1_ft/clear/generic/built-up": {
+      "delta": 0.04312714741090251,
+      "ci_lo": 0.025903276599047315,
+      "ci_hi": 0.061454459874662824,
+      "n_tiles": 1440,
+      "n_pos": 533
+    },
+    "C1_ft_minus_R1_ft/cloudy/generic/water": {
+      "delta": 0.1893230885999614,
+      "ci_lo": 0.09564655285184168,
+      "ci_hi": 0.31823594765617086,
+      "n_tiles": 1440,
+      "n_pos": 149
+    },
+    "C1_ft_minus_R1_ft/cloudy/generic/tree": {
+      "delta": 0.0021439523605761845,
+      "ci_lo": -0.08120729642229858,
+      "ci_hi": 0.0797037499338515,
+      "n_tiles": 1440,
+      "n_pos": 984
+    },
+    "C1_ft_minus_R1_ft/cloudy/generic/cropland": {
+      "delta": 0.3034285714285714,
+      "ci_lo": 0.22733922767998138,
+      "ci_hi": 0.3781813499894107,
+      "n_tiles": 1440,
+      "n_pos": 1090
+    },
+    "C1_ft_minus_R1_ft/cloudy/generic/built-up": {
+      "delta": 0.18627270489480408,
+      "ci_lo": 0.11419969995335891,
+      "ci_hi": 0.2544521867270302,
+      "n_tiles": 1440,
+      "n_pos": 533
+    }
+  }
+}

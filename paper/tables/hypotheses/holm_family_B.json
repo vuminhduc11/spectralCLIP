@@ -1,0 +1,65 @@
+{
+  "note": "Holm over the primary directional test of each family-B hypothesis; bootstrap p=0 set to 1e-3; non-inferiority (H8, MT1) and threshold (H0, MT2) claims are CI-based and not in the family; H13 descriptive. Recomputed 09/10/2026 after the NaN-AP fix (classes without positives excluded from macro).",
+  "results": {
+    "H9 (AURC B3 > B2)": {
+      "p": 0.001,
+      "p_adj": 0.012,
+      "reject": true
+    },
+    "H10 (AURC B4 > B3)": {
+      "p": 0.001,
+      "p_adj": 0.012,
+      "reject": true
+    },
+    "H10ft (AURC B4_ft > B3_ft)": {
+      "p": 0.001,
+      "p_adj": 0.012,
+      "reject": true
+    },
+    "H14 (mây thật test, cặp chính)": {
+      "p": 0.001,
+      "p_adj": 0.012,
+      "reject": true
+    },
+    "H22a (B12 vs B1)": {
+      "p": 0.001,
+      "p_adj": 0.012,
+      "reject": true
+    },
+    "H22b (B11 > B3 tại c=1)": {
+      "p": 0.001,
+      "p_adj": 0.012,
+      "reject": true
+    },
+    "H14ft (mây thật test, cặp tinh chỉnh)": {
+      "p": 0.0020000000949949026,
+      "p_adj": 0.012000000569969416,
+      "reject": true
+    },
+    "H11 (B7 > B9 tại c=1)": {
+      "p": 0.006000000052154064,
+      "p_adj": 0.03000000026077032,
+      "reject": true
+    },
+    "H22b-sạch (B11 vs B3 c=0)": {
+      "p": 0.012000000104308128,
+      "p_adj": 0.04800000041723251,
+      "reject": true
+    },
+    "H21 (B10 > B3 sạch)": {
+      "p": 0.019999999552965164,
+      "p_adj": 0.05999999865889549,
+      "reject": false
+    },
+    "H12 (tail-head, cặp chính)": {
+      "p": 0.03200000151991844,
+      "p_adj": 0.06400000303983688,
+      "reject": false
+    },
+    "H7 (B1 kém B_ref, macro)": {
+      "p": 0.24400000274181366,
+      "p_adj": 0.24400000274181366,
+      "reject": false
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "scene": "mekong_cloudy",
+  "models": {
+    "C1_ft": {
+      "tiles": 486,
+      "tiles_s1_only": 0,
+      "agreement_with_clear_date": {
+        "cloud 0.0-0.1": {
+          "n": 52,
+          "dominant_agree": 0.4230769230769231,
+          "label_f1": 0.5747252747252747
+        },
+        "cloud 0.1-0.5": {
+          "n": 125,
+          "dominant_agree": 0.584,
+          "label_f1": 0.6709333333333334
+        },
+        "cloud 0.5-0.9": {
+          "n": 101,
+          "dominant_agree": 0.46534653465346537,
+          "label_f1": 0.5255146943265755
+        },
+        "cloud 0.9-1.0": {
+          "n": 36,
+          "dominant_agree": 0.3888888888888889,
+          "label_f1": 0.4350529100529101
+        }
+      },
+      "excluded_reference_cloudy_tiles": 172,
+      "reference_dominant_share": {
+        "Arable land": 0.463,
+        "Urban fabric": 0.358,
+        "Pastures": 0.109,
+        "Inland waters": 0.035,
+        "Complex cultivation patterns": 0.016
+      },
+      "majority_baseline_dominant_agree": 0.463,
+      "agreement_all": {
+        "n": 314,
+        "dominant_agree": 0.4968152866242038,
+        "label_f1": 0.5811823880295218
+      }
+    },
+    "R1_ft": {
+      "tiles": 486,
+      "tiles_s1_only": 0,
+      "agreement_with_clear_date": {
+        "cloud 0.0-0.1": {
+          "n": 52,
+          "dominant_agree": 0.6538461538461539,
+          "label_f1": 0.7355311355311354
+        },
+        "cloud 0.1-0.5": {
+          "n": 125,
+          "dominant_agree": 0.624,
+          "label_f1": 0.6947047619047619
+        },
+        "cloud 0.5-0.9": {
+          "n": 101,
+          "dominant_agree": 0.42574257425742573,
+          "label_f1": 0.49195633849099196
+        },
+        "cloud 0.9-1.0": {
+          "n": 36,
+          "dominant_agree": 0.16666666666666666,
+          "label_f1": 0.3488536155202822
+        }
+      },
+      "excluded_reference_cloudy_tiles": 172,
+      "reference_dominant_share": {
+        "Arable land": 0.601,
+        "Urban fabric": 0.243,
+        "Complex cultivation patterns": 0.033,
+        "Coastal wetlands": 0.027,
+        "Mixed forest": 0.021
+      },
+      "majority_baseline_dominant_agree": 0.601,
+      "agreement_all": {
+        "n": 314,
+        "dominant_agree": 0.5127388535031847,
+        "label_f1": 0.5965988364077536
+      }
+    }
+  }
+}

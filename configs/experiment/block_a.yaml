@@ -1,0 +1,61 @@
+# Block A — prompt + loss experiments on cached MS-CLIP image embeddings.
+# Pre-registered in docs/plan/gia-thuyet-va-thi-nghiem.md (cells A3–A14). Fixed BEFORE any run.
+#
+# The image tower is frozen and there is no image augmentation, so image
+# embeddings come from $SPECTRALCLIP_DATA_DIR/embeddings/msclip10_{train,val}_full.npy
+# (scripts/cache_image_embeddings.py). Only the per-class context (and the
+# loss's own temperature parameters) are trained.
+#
+#   python scripts/train_block_a.py --cell A6 --seed 0
+
+train:
+  epochs: 10                 # full train split (237 871 patches) each epoch
+  batch_size: 256
+  warmup_steps: 200          # linear warm-up, then cosine to 0
+  ctx_lr: 5.0e-3
+  loss_lr: 1.0e-4            # learnable temperature(s) inside the loss
+  weight_decay: 0.05
+  betas: [0.9, 0.98]
+  amp: bf16
+  selection: last_epoch      # no early stopping on val -> val never selects a model
+  seeds: [0, 1, 2]
+
+prompt:
+  num_ctx: 4
+  ctx_init_phrase: "a satellite image of"   # same neutral init for every cell
+
+# Shared loss settings; each cell overrides only what differs.
+loss_defaults:
+  _target_: spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss
+  beta: 0.0                  # 0 -> all class weights 1 (CB off)
+  gamma_pos: 0.0
+  gamma_neg: 0.0
+  clip_neg: 0.0
+  base_temperature: 0.07
+  temperature_offset_scale: 0.0
+  learnable_temperature: true
+  class_aware_temperature: false
+  margin_scale: 0.0
+  margin_mode: positive
+  reduction: mean
+
+cells:
+  A3:  {prompt_family: frame,     loss: {}}                                              # ctx, no description, BCE
+  A4:  {prompt_family: mechanism, loss: {}}                                              # ctx + description, BCE
+  A5:  {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05}}                # + ASL
+  A6:  {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05, margin_scale: 0.5}}  # + positive margin
+  A7:  {prompt_family: mechanism, loss: {margin_scale: 0.5}}                             # BCE + positive margin (2x2)
+  A8:  {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05, margin_scale: 0.5, margin_mode: all}}
+  A9a: {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05, margin_scale: 0.25}}
+  A9b: {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05, margin_scale: 1.0}}
+  A10: {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05, margin_scale: 0.5, beta: 0.9999}}
+  A11: {prompt_family: mechanism, loss: {gamma_neg: 4.0, clip_neg: 0.05, margin_scale: 0.5,
+                                         class_aware_temperature: true, temperature_offset_scale: 0.03}}
+  A12: {prompt_family: mechanism, loss: {gamma_pos: 2.0, gamma_neg: 2.0}}               # Focal (gamma 2, both sides)
+  A13: {prompt_family: mechanism, loss: {_target_: spectralclip.losses.competitors.DistributionBalancedLoss,
+                                         map_alpha: 10.0, map_beta: 0.2, map_gamma: 0.1, neg_scale: 5.0,
+                                         init_bias: 0.1, focal_gamma: 2.0, balance_param: 2.0,
+                                         base_temperature: 0.07, learnable_temperature: true, reduction: mean}}
+  A14: {prompt_family: mechanism, loss: {_target_: spectralclip.losses.competitors.BalancedAsymmetricLoss,
+                                         gamma_pos: 1.0, gamma_neg: 4.0, clip: 0.05,
+                                         base_temperature: 0.07, learnable_temperature: true, reduction: mean}}

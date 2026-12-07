@@ -1,0 +1,90 @@
+# @package _global_
+# SpectralCLIP-Final Stage 2 -- fine-tune the 10-band patch embedding (the
+# spectral band-mixing front-end) on top of the frozen-backbone Stage-1 best.pt
+# (full-val macro 0.6797). Stage 1 did not plateau at epoch 25, so adapting the
+# input projection is a low-risk way to claim the remaining headroom.
+#
+# NOTE on what actually trains: the IBM CLIPDualEncoderModel ships the pretrained
+# ViT-B/16 transformer FROZEN and leaves only the extended 10-band conv1 (patch
+# embedding) trainable. Setting freeze_image_encoder=false here simply stops us
+# from re-freezing it, so Stage 2 trains that conv1 (~1.97M params) plus the
+# prompt context + temperatures (~39k) -- NOT the full transformer. This is the
+# principled multispectral fine-tune (Contribution-1 territory): it adapts how
+# the 12->10 Sentinel-2 bands project into the ViT without destabilising the
+# pretrained semantic transformer.
+#
+#   warm start  : outputs/spectralclip_final/best.pt (Stage-1 ctx + temps)
+#   trainable   : 10-band conv1 patch embed + prompt ctx + temps, all at low LR
+#   prompt/loss : unchanged (cell-E prompt + cell-L ASL + positive margin 0.5)
+#
+# Writes to a SEPARATE output dir (experiment_name differs), so the Stage-1
+# best.pt is preserved if Stage-2 does not improve. Short schedule (8 epochs)
+# with full-val every 2 epochs.
+#
+# Usage (workstation only):
+#   python scripts/train_spectralclip.py experiment=spectralclip_final_stage2
+
+defaults:
+  - override /data: bigearthnet_v2
+  - override /model: spectralclip_base
+  - override /loss: cb_acl
+  - _self_
+
+experiment_name: "spectralclip_final_stage2"
+
+# Warm-start weights (resolved against the original launch dir if relative).
+init_from: "outputs/spectralclip_final/best.pt"
+
+data:
+  cfg:
+    fraction: 1.0
+    batch_size: 32
+    num_workers: 8
+    pin_memory: true
+    shuffle: true
+    drop_last: true
+    normalize: false
+
+model:
+  backbone:
+    freeze_image_encoder: false   # don't re-freeze -> the 10-band conv1 trains
+  prompt_learner:
+    num_ctx: 4
+    ctx_init_phrase: "a spectral satellite image of"
+    prompt_family: spectral_short
+    freeze_backbone: false        # keep the text-side conv1/ctx path trainable
+    normalize_output: true
+
+loss:
+  beta: 0.0
+  gamma_pos: 0.0
+  gamma_neg: 4.0                  # ASL
+  clip_neg: 0.05
+  base_temperature: 0.07
+  temperature_offset_scale: 0.0
+  learnable_temperature: true
+  class_aware_temperature: false
+  margin_scale: 0.5              # positive-only class-aware logit margin
+  margin_mode: positive
+
+trainer:
+  max_epochs: 8                  # short fine-tune; cosine LR T_max follows this
+  gradient_accumulation_steps: 1
+  mixed_precision: bf16
+  grad_clip_norm: 1.0
+  eval_every_n_epochs: 2         # full-val every 2 epochs
+  log_every_n_steps: 100
+  max_val_batches: -1
+  monitor: val/mAP_macro
+  mode: max
+
+  optimizer:
+    lr: 1.0e-4
+    ctx_lr: 1.0e-3               # reduced from Stage-1's 5e-3 (ctx already warm)
+    scale_lr: 1.0e-5
+    backbone_lr: 1.0e-5          # low LR for the unfrozen backbone
+    weight_decay: 0.05
+    betas: [0.9, 0.98]
+
+wandb:
+  mode: offline

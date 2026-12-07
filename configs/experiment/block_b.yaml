@@ -1,0 +1,86 @@
+# Block B — Sentinel-1 + Sentinel-2 fusion and cloud robustness (cells B1–B12 + S2-only reference).
+# Design registered in docs/plan/gia-thuyet-va-thi-nghiem.md ("Thiết kế khối B") BEFORE any run.
+# Text side and loss are those of block-A cell A6 (read from block_a.yaml at run time).
+#
+#   python scripts/train_block_b.py --cell B3
+
+text_from_block_a: A6
+
+train:
+  fraction: 0.1               # fixed 10 % subset of the official train split
+  subset_seed: 42
+  epochs: 5
+  batch_size: 64
+  warmup_steps: 200
+  lr: {ctx: 5.0e-3, fusion: 1.0e-3, radar_a: 1.0e-5, early_conv1: 1.0e-4, loss: 1.0e-4}
+  weight_decay: 0.05
+  betas: [0.9, 0.98]
+  amp: bf16
+  num_workers: 6
+  selection: last_epoch
+  seed: 0
+
+model:
+  gate_bias: 4.0              # alpha ≈ 0.98 at init (starts near optical-only)
+  cloud_threshold_dn: 2000    # c_hat: min(B02, B03, B04) > threshold
+  mid_block: 8                # F2 exchanges tokens after this block
+
+eval:
+  levels: [0.25, 0.5, 0.75, 1.0]
+  variants: [cloud_like, missing]
+  absent_s2: true             # also score with Sentinel-2 removed (absence vector, c_hat = 1)
+  real_clouds_split: validation
+
+cells:
+  B_ref: {mode: s2_only}                                   # S2-only reference, same loop and regime
+  B_ref_ft: {mode: s2_only, s2_trainable: true}            # capacity-matched S2-only: optical ViT fine-tuned (lr radar_a) like the radar tower
+  B1:    {mode: s1_only, radar: A}
+  B2:    {mode: early}
+  B3:    {mode: late, radar: A, dropout_p: 0.0,  cloud_aug: false, align_lambda: 0.0}
+  B3_ft: {mode: late, radar: A, dropout_p: 0.0,  cloud_aug: false, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true}
+  B4:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true,  align_lambda: 0.0}
+  B4_ft: {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true,  align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true}
+  # B4_ft with radar B (registered 08/10/2026 after H22, before any B4_ft_B number): C1 radar = higher AURC, clean non-inferior
+  B4_ft_B: {mode: late, radar: B, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true}
+  B5:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: false, align_lambda: 0.0}
+  B6:    {mode: late, radar: A, dropout_p: 0.0,  cloud_aug: true,  align_lambda: 0.0}
+  B9:    {mode: late, radar: A, dropout_p: 0.5,  cloud_aug: true,  align_lambda: 0.0}
+  B10:   {mode: mid,  radar: A, dropout_p: 0.0,  cloud_aug: false, align_lambda: 0.0}
+  B11:   {mode: late, radar: B, dropout_p: 0.0,  cloud_aug: false, align_lambda: 0.0}
+  B12:   {mode: s1_only, radar: B}
+  # B7/B8 = best of B3–B6, B9 by AURC (cloud_like) = B9 (AURC 0.948), plus L_align (registered 07/10/2026)
+  B7:    {mode: late, radar: A, dropout_p: 0.5,  cloud_aug: true,  align_lambda: 0.1}
+  B8:    {mode: late, radar: A, dropout_p: 0.5,  cloud_aug: true,  align_lambda: 0.5}
+  # ---- Block C — final models (registered 08/10/2026 before any run): 100 % train, scored ONCE on the test set.
+  # Main pair (as pre-registered: Stage-1, both backbones frozen) and a fine-tuned pair (user decision 08/10/2026).
+  C1:     {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, fraction: 1.0, eval_set: test}
+  R1:     {mode: s2_only, fraction: 1.0, eval_set: test}
+  C1_ft:  {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, fraction: 1.0, eval_set: test}
+  R1_ft:  {mode: s2_only, s2_trainable: true, grad_checkpointing: true, fraction: 1.0, eval_set: test}
+  # E2 = C1_ft / R1_ft trained 20 epochs, epoch picked on full-val clean macro every 2 epochs (H26, H27).
+  # No block-F component was accepted (H28-H30 rejected), lr stays 1e-5 (E1).
+  E2_C1:  {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, fraction: 1.0, eval_set: test, epochs: 20, select_every: 2}
+  E2_R1:  {mode: s2_only, s2_trainable: true, grad_checkpointing: true, fraction: 1.0, eval_set: test, epochs: 20, select_every: 2}
+  # G5 (H35): B3_ft (no dropout / cloud aug) vs B4_ft, 10 % train, 20 epochs, clean + optical-absent val every 2 epochs.
+  G5_B3ft: {mode: late, radar: A, dropout_p: 0.0,  cloud_aug: false, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, epochs: 20, select_every: 2}
+  G5_B4ft: {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true,  align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, epochs: 20, select_every: 2}
+  # H36 (block H): B4_ft + radar mechanism sentences (3 optical + 2 radar per class), compared with B4_ft.
+  H_rad:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, prompt_family: mechanism_radar}
+  # G3 (H32, revised 12/10 after E2): stage 1 = C1 (optical frozen, trained), stage 2 = C1_ft recipe starting from it.
+  G3:       {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, fraction: 1.0, eval_set: test, init_from: paper/tables/block_c/C1.ckpt.pt}
+  # G1 (H33, revised 12/10 after E2): final 5-epoch recipe at 10 / 25 / 50 % train (nested subsets), scored on test; 100 % = C1_ft / R1_ft.
+  G1_C1_10: {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, fraction: 0.1, eval_set: test}
+  G1_R1_10: {mode: s2_only, s2_trainable: true, grad_checkpointing: true, fraction: 0.1, eval_set: test}
+  G1_C1_25: {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, fraction: 0.25, eval_set: test}
+  G1_R1_25: {mode: s2_only, s2_trainable: true, grad_checkpointing: true, fraction: 0.25, eval_set: test}
+  G1_C1_50: {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, fraction: 0.5, eval_set: test}
+  G1_R1_50: {mode: s2_only, s2_trainable: true, grad_checkpointing: true, fraction: 0.5, eval_set: test}
+  # ---- Block E — long training (registered 10/10/2026). E1: learning rate of both ViTs on the B4_ft (= C1_ft) recipe.
+  E1a:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, lr: {radar_a: 5.0e-6}}
+  E1b:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, lr: {radar_a: 3.0e-5}}
+  # ---- Block F — what else to train (registered 10/10/2026), B4_ft recipe, 10 % train, validation
+  F1:     {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, text_trainable: true, lr: {text: 1.0e-6}}
+  F2a:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, lr: {radar_embed: 1.0e-4}}
+  F2b:    {mode: late, radar: A, dropout_p: 0.25, cloud_aug: true, align_lambda: 0.0, s2_trainable: true, grad_checkpointing: true, lr: {s2_embed: 1.0e-4}}
+  # R2 = R1 + Stage-2: only the 10-band patch embedding (conv1) of the optical tower learns, lr early_conv1 (H6; added 10/10/2026)
+  R2:     {mode: s2_only, s2_trainable: conv1, fraction: 1.0, eval_set: test}

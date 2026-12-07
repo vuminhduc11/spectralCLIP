@@ -1,0 +1,14 @@
+{
+  "tag": "A6_realcloud_val_s2",
+  "cell": "A6",
+  "seed": 2,
+  "emb": "cloudy_full",
+  "set": "cloudy",
+  "only_split": "validation",
+  "n": 1783,
+  "mAP_macro": 0.47036588191986084,
+  "mAP_micro": 0.6699562668800354,
+  "head_mAP": 0.7099007964134216,
+  "medium_mAP": 0.430986225605011,
+  "tail_mAP": 0.33912503719329834
+}

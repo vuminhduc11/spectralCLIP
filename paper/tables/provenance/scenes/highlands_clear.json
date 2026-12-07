@@ -1,0 +1,40 @@
+{
+  "name": "highlands_clear",
+  "bbox_wgs84": [
+    108.0,
+    12.6,
+    108.3,
+    12.8
+  ],
+  "s2_item": "S2B_MSIL2A_20240216T030819_R075_T48PZU_20240216T072225",
+  "s2_datetime": "2024-02-16T03:08:19.024000Z",
+  "s2_scene_cloud_cover": 9.742742,
+  "s2_processing_baseline": "05.10",
+  "s2_offset_removed": 1000,
+  "s2_items_mosaicked": [
+    "S2B_MSIL2A_20240216T030819_R075_T48PZU_20240216T072225",
+    "S2B_MSIL2A_20240216T030819_R075_T49PBQ_20240216T072341",
+    "S2B_MSIL2A_20240216T030819_R075_T49PBP_20240216T072230",
+    "S2B_MSIL2A_20240216T030819_R075_T48PZV_20240216T072222"
+  ],
+  "s2_nodata_fraction": 0.0,
+  "s1_item": "S1A_IW_GRDH_1SDV_20240219T105604_20240219T105629_052627_065DCC_rtc",
+  "s1_datetime": "2024-02-19T10:56:16.706172Z",
+  "s1_items_mosaicked": [
+    [
+      "S1A_IW_GRDH_1SDV_20240219T105604_20240219T105629_052627_065DCC_rtc",
+      "2024-02-19T10:56:16.706172Z"
+    ]
+  ],
+  "s1_nodata_fraction": 0.0,
+  "s1_product": "sentinel-1-rtc (gamma0, terrain-flattened)",
+  "aoi_cloud_fraction_scl": 0.0659,
+  "aoi_shadow_fraction_scl": 0.0236,
+  "grid": {
+    "crs": "EPSG:32648",
+    "width": 3290,
+    "height": 2255,
+    "pixel_m": 10
+  },
+  "caveat": "S1 RTC is gamma0 (reBEN uses sigma0); S2 harmonised to the pre-04.00 DN convention."
+}

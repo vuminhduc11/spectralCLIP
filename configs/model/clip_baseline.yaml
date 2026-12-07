@@ -1,0 +1,6 @@
+_target_: spectralclip.models.baselines.OpenCLIPBaseline
+model_name: ViT-B-32
+pretrained: openai
+image_size: 224
+mode: zero_shot       # {zero_shot, linear_probe, fine_tune}
+prompt_family: rgb    # rgb / spectral_short / spectral_long

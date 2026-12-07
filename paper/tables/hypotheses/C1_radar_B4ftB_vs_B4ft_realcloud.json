@@ -1,0 +1,55 @@
+{
+  "a": [
+    "..\\paper\\tables\\block_b\\shift\\B4_ft_realcloud_s0.scores.pt"
+  ],
+  "b": [
+    "..\\paper\\tables\\block_b\\shift\\B4_ft_B_realcloud_s0.scores.pt"
+  ],
+  "resample_unit": "30 MGRS tiles",
+  "n_boot": 1000,
+  "seed": 0,
+  "metrics": {
+    "macro": {
+      "delta": 0.015140056610107422,
+      "ci_lo": -0.005263875238597393,
+      "ci_hi": 0.02862517535686493,
+      "p": 0.21199999749660492,
+      "verdict": "inconclusive"
+    },
+    "micro": {
+      "delta": 0.004564225673675537,
+      "ci_lo": -0.007698556873947382,
+      "ci_hi": 0.01753176562488079,
+      "p": 0.5740000009536743,
+      "verdict": "inconclusive"
+    },
+    "head": {
+      "delta": 0.004539608955383301,
+      "ci_lo": -0.004617449827492237,
+      "ci_hi": 0.02737327851355076,
+      "p": 0.48399999737739563,
+      "verdict": "non-inferior"
+    },
+    "medium": {
+      "delta": 0.008233726024627686,
+      "ci_lo": -0.012299816124141216,
+      "ci_hi": 0.03236890211701393,
+      "p": 0.29600000381469727,
+      "verdict": "inconclusive"
+    },
+    "tail": {
+      "delta": 0.0522952675819397,
+      "ci_lo": -0.040443286299705505,
+      "ci_hi": 0.07221101969480515,
+      "p": 0.3440000116825104,
+      "verdict": "inconclusive"
+    },
+    "tail_minus_head": {
+      "delta": 0.047755658626556396,
+      "ci_lo": -0.04064200446009636,
+      "ci_hi": 0.07225650548934937,
+      "p": 0.3659999966621399,
+      "verdict": "inconclusive"
+    }
+  }
+}

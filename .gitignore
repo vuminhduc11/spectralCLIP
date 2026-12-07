@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.cache
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Logs and run outputs
+wandb/
+outputs/
+multirun/
+logs/
+*.log
+
+# Product: generated search/browse indexes (built via `spectralclip build-index`)
+archive/
+
+# Hydra
+.hydra/
+
+# Model checkpoints (kept outside repo)
+ckpts/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# Data (kept outside repo). Root-anchored so we don't shadow the
+# `configs/data/` and `src/spectralclip/data/` source directories.
+/data/
+/datasets/
+*.tar
+*.tar.gz
+*.tar.zst
+*.zip
+*.tif
+*.tiff
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Paper artefacts
+paper/draft.aux
+paper/draft.bbl
+paper/draft.blg
+paper/draft.log
+paper/draft.out
+paper/draft.synctex.gz
+paper/_minted-*/
+paper/*.pdf
+
+# Local env / secrets
+.env
+.env.local
+.envrc
+*.secret
+
+# OS
+Thumbs.db
+
+# Cluster / SSH artefacts
+.ssh_known_hosts
+
+# Usability study (not conducted; kept locally)
+docs/eval/
+scripts/score_usability.py

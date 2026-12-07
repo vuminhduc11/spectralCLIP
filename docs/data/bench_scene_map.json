@@ -1,0 +1,75 @@
+{
+  "gpu": "NVIDIA RTX 4500 Ada Generation",
+  "model_load_seconds": 38.4,
+  "scenes": {
+    "red_river_clear": {
+      "input_mb": 180.2,
+      "tiles": 468,
+      "area_km2": 673.9,
+      "tiles_s1_only": 0,
+      "seconds_cold": 10.97,
+      "seconds_warm": 4.03,
+      "tiles_per_second_warm": 116.1
+    },
+    "red_river_cloudy": {
+      "input_mb": 185.1,
+      "tiles": 468,
+      "area_km2": 673.9,
+      "tiles_s1_only": 0,
+      "seconds_cold": 6.72,
+      "seconds_warm": 4.13,
+      "tiles_per_second_warm": 113.3
+    },
+    "mekong_clear": {
+      "input_mb": 192.5,
+      "tiles": 486,
+      "area_km2": 699.8,
+      "tiles_s1_only": 0,
+      "seconds_cold": 9.64,
+      "seconds_warm": 4.03,
+      "tiles_per_second_warm": 120.6
+    },
+    "mekong_cloudy": {
+      "input_mb": 195.9,
+      "tiles": 486,
+      "area_km2": 699.8,
+      "tiles_s1_only": 0,
+      "seconds_cold": 8.63,
+      "seconds_warm": 4.17,
+      "tiles_per_second_warm": 116.5
+    },
+    "highlands_clear": {
+      "input_mb": 190.9,
+      "tiles": 486,
+      "area_km2": 699.8,
+      "tiles_s1_only": 0,
+      "seconds_cold": 6.4,
+      "seconds_warm": 4.09,
+      "tiles_per_second_warm": 118.8
+    },
+    "highlands_cloudy": {
+      "input_mb": 197.0,
+      "tiles": 486,
+      "area_km2": 699.8,
+      "tiles_s1_only": 0,
+      "seconds_cold": 7.32,
+      "seconds_warm": 4.2,
+      "tiles_per_second_warm": 115.7
+    },
+    "reben_test_cloudy": {
+      "input_mb": 446.4,
+      "tiles": 1369,
+      "area_km2": 1971.4,
+      "tiles_s1_only": 0,
+      "seconds_cold": 15.94,
+      "seconds_warm": 11.18,
+      "tiles_per_second_warm": 122.5
+    }
+  },
+  "radar_only_red_river_cloudy": {
+    "seconds": 1.69,
+    "tiles": 468,
+    "tiles_s1_only": 468
+  },
+  "gpu_peak_allocated_gb": 1.27
+}

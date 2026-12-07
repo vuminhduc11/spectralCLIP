@@ -1,0 +1,19 @@
+# Class-Balanced Asymmetric Contrastive Loss — Contribution 3 (Đóng góp 3).
+#
+# `class_frequencies` must be filled in by the training script *after* the
+# data module computes them (or from a cached JSON file). Leaving the field
+# `null` is intentional — the loss factory will refuse to instantiate
+# without an explicit value.
+_target_: spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss
+class_frequencies: null
+beta: 0.9999
+gamma_pos: 0.0
+gamma_neg: 4.0
+clip_neg: 0.05
+base_temperature: 0.07
+temperature_offset_scale: 0.03
+learnable_temperature: true
+class_aware_temperature: true
+margin_scale: 0.0
+margin_mode: all          # "all" (balanced-sigmoid) | "positive" (LDAM-style)
+reduction: mean

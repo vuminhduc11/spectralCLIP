@@ -1,0 +1,30 @@
+{
+  "workers": 8,
+  "batch": 64,
+  "packed-seq": {
+    "patches": 20032,
+    "seconds": 16.5,
+    "patches_per_s": 1215.3,
+    "first_batch_s": 22.7
+  },
+  "packed-shuffle": [
+    {
+      "patches": 20032,
+      "seconds": 173.1,
+      "patches_per_s": 115.7,
+      "first_batch_s": 21.6
+    },
+    {
+      "patches": 20032,
+      "seconds": 5.1,
+      "patches_per_s": 3931.6,
+      "first_batch_s": 19.7
+    }
+  ],
+  "files-shuffle": {
+    "patches": 2048,
+    "seconds": 249.3,
+    "patches_per_s": 8.2,
+    "first_batch_s": 65.6
+  }
+}

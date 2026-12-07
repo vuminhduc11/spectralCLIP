@@ -1,0 +1,52 @@
+{
+  "label_distribution": {
+    "counts": {
+      "Urban fabric": 33626,
+      "Industrial or commercial units": 6398,
+      "Arable land": 88236,
+      "Permanent crops": 15190,
+      "Pastures": 42968,
+      "Complex cultivation patterns": 51034,
+      "Land principally occupied by agriculture, with significant areas of natural vegetation": 60127,
+      "Agro-forestry areas": 15082,
+      "Broad-leaved forest": 64164,
+      "Coniferous forest": 76344,
+      "Mixed forest": 78791,
+      "Natural grassland and sparsely vegetated areas": 6984,
+      "Moors, heathland and sclerophyllous vegetation": 6329,
+      "Transitional woodland, shrub": 64198,
+      "Beaches, dunes, sands": 738,
+      "Inland wetlands": 11344,
+      "Coastal wetlands": 670,
+      "Inland waters": 30466,
+      "Marine waters": 35914
+    },
+    "head_tail_ratio": 131.69552238805971
+  },
+  "cooccurrence": {
+    "mean_labels_per_patch": 2.8948589781856553,
+    "max_labels_per_patch": 11
+  },
+  "s1_histogram": {
+    "chosen_clip": [
+      [
+        -31.15234375,
+        -1.58203125
+      ],
+      [
+        -35.01953125,
+        -8.49609375
+      ]
+    ],
+    "rejected_plan_clip": [
+      [
+        -25.0,
+        0.0
+      ],
+      [
+        -30.0,
+        -5.0
+      ]
+    ]
+  }
+}

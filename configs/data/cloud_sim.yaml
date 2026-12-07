@@ -1,0 +1,28 @@
+# Controlled cloud-occlusion protocol (thesis 2.8; theory 1.5.2, 1.5.5, eq. 1.31, 1.32, 1.119).
+# Used by src/spectralclip/data/cloud_sim.py. Applied to Sentinel-2 only, on raw L2A DN,
+# before any normalisation. Sentinel-1 is never modified (radar sees through clouds).
+
+levels: [0.0, 0.25, 0.5, 0.75, 1.0]      # coverage c of the evaluation curve R(c)
+
+noise:                                    # fractal gradient (Perlin) noise, eq. (1.31)
+  base_cells: 2                           # lattice cells across the patch at the coarsest octave
+  octaves: 5
+  lacunarity: 2.0                         # l in (1.31)
+  hurst: 0.65                             # H from cloud-field fractal dimension D = 2 - H ≈ 1.35 [Lovejoy]
+  # gain g = lacunarity ** -hurst ≈ 0.64 (derived, not a free parameter)
+  edge_width: 0.05                        # feathering: opacity = sigmoid((f - t) / edge_width), in noise std units
+
+cloud_like:                               # thick-cloud reflectance per band (L2A DN), canonical 12-band order
+  # B01   B02   B03   B04   B05   B06   B07   B08   B8A   B09   B11   B12
+  dn: [5500, 5500, 5400, 5300, 5300, 5200, 5200, 5100, 5000, 2500, 3500, 2500]
+  # visible/NIR bright and flat; B09 (water vapour) and SWIR (B11, B12) lower because cloud
+  # water/ice absorbs there (1.5.2) — this SWIR drop is what separates cloud from snow.
+  noise_std_dn: 200                       # spatially white Gaussian texture inside the cloud
+
+missing:                                  # "removed by an upstream cloud mask": per-band reBEN train mean
+  use_train_mean: true                    # BIGEARTHNET_S2_MEAN_REBEN in transforms.py
+
+train_augmentation:                       # used by block B cells with cloud augmentation (2.6.4)
+  probability: 0.3                        # q: fraction of training patches that receive clouds
+  coverage: [0.1, 0.9]                    # c ~ U(0.1, 0.9)
+  variant: cloud_like

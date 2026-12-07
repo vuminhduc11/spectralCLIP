@@ -1,0 +1,19 @@
+{
+  "scene": "reben_test_cloudy",
+  "models": {
+    "C1_ft": {
+      "tiles": 1369,
+      "tiles_s1_only": 0,
+      "n_scored": 1369,
+      "example_f1": 0.7674563404293133,
+      "dominant_in_truth": 0.9342585829072315
+    },
+    "R1_ft": {
+      "tiles": 1369,
+      "tiles_s1_only": 0,
+      "n_scored": 1369,
+      "example_f1": 0.7082815285517988,
+      "dominant_in_truth": 0.8911614317019723
+    }
+  }
+}

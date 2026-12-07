@@ -1,0 +1,29 @@
+defaults:
+  - _self_                      # _self_ FIRST so experiment configs override
+                                 # the experiment_name default below
+  - data: bigearthnet_v2
+  - model: spectralclip_base
+  - loss: cb_acl
+  - trainer: default
+  - experiment: null            # opt-in: `python train.py experiment=smoke`
+
+experiment_name: "default"
+seed: 42
+
+paths:
+  ckpt_dir: ${oc.env:SPECTRALCLIP_CKPT_DIR,${hydra:runtime.cwd}/ckpts}
+  output_dir: ${hydra:runtime.cwd}/outputs/${experiment_name}
+
+wandb:
+  project: spectralclip
+  entity: null
+  mode: online        # set to "offline" on the laptop
+  tags: []
+  notes: ""
+
+hydra:
+  run:
+    dir: ${paths.output_dir}/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ${paths.output_dir}/multirun
+    subdir: ${hydra.job.num}_${now:%H-%M-%S}

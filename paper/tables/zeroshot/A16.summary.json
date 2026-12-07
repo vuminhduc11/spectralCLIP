@@ -1,0 +1,31 @@
+{
+  "tag": "A16",
+  "model": "GeoRSCLIP RS5M_ViT-B-32 (RGB, zero-shot)",
+  "n": 122342,
+  "mAP_macro": 0.32605162262916565,
+  "mAP_micro": 0.3387289047241211,
+  "head_mAP": 0.591526210308075,
+  "medium_mAP": 0.30137139558792114,
+  "tail_mAP": 0.1284477710723877,
+  "per_class_AP": {
+    "Urban fabric": 0.18469467759132385,
+    "Industrial or commercial units": 0.07370169460773468,
+    "Arable land": 0.7465217113494873,
+    "Permanent crops": 0.0884651392698288,
+    "Pastures": 0.39595335721969604,
+    "Complex cultivation patterns": 0.38531893491744995,
+    "Land principally occupied by agriculture, with significant areas of natural vegetation": 0.3478797972202301,
+    "Agro-forestry areas": 0.5671710968017578,
+    "Broad-leaved forest": 0.3729594945907593,
+    "Coniferous forest": 0.5531545877456665,
+    "Mixed forest": 0.5466044545173645,
+    "Natural grassland and sparsely vegetated areas": 0.07535739243030548,
+    "Moors, heathland and sclerophyllous vegetation": 0.0971701368689537,
+    "Transitional woodland, shrub": 0.5198240280151367,
+    "Beaches, dunes, sands": 0.24390065670013428,
+    "Inland wetlands": 0.06856241077184677,
+    "Coastal wetlands": 0.09901857376098633,
+    "Inland waters": 0.4922771155834198,
+    "Marine waters": 0.33644577860832214
+  }
+}

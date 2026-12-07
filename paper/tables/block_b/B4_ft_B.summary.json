@@ -1,0 +1,157 @@
+{
+  "cell": "B4_ft_B",
+  "config": {
+    "mode": "late",
+    "radar": "B",
+    "dropout_p": 0.25,
+    "cloud_aug": true,
+    "align_lambda": 0.0,
+    "s2_trainable": true,
+    "grad_checkpointing": true
+  },
+  "loss": {
+    "_target_": "spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss",
+    "beta": 0.0,
+    "gamma_pos": 0.0,
+    "gamma_neg": 4.0,
+    "clip_neg": 0.05,
+    "base_temperature": 0.07,
+    "temperature_offset_scale": 0.0,
+    "learnable_temperature": true,
+    "class_aware_temperature": false,
+    "margin_scale": 0.5,
+    "margin_mode": "positive",
+    "reduction": "mean"
+  },
+  "train_log": [
+    {
+      "epoch": 1,
+      "loss": 0.11370940729373227,
+      "align": 0.0,
+      "alpha": 0.9772889993261455,
+      "seconds": 269.8
+    },
+    {
+      "epoch": 2,
+      "loss": 0.08258582830348747,
+      "align": 0.0,
+      "alpha": 0.937847456199461,
+      "seconds": 484.4
+    },
+    {
+      "epoch": 3,
+      "loss": 0.07578175503891112,
+      "align": 0.0,
+      "alpha": 0.910461590296496,
+      "seconds": 698.8
+    },
+    {
+      "epoch": 4,
+      "loss": 0.07015607564275798,
+      "align": 0.0,
+      "alpha": 0.9100930761455526,
+      "seconds": 913.1
+    },
+    {
+      "epoch": 5,
+      "loss": 0.06639738840796555,
+      "align": 0.0,
+      "alpha": 0.9132833557951483,
+      "seconds": 1128.0
+    }
+  ],
+  "train_subset": 23787,
+  "train_seconds": 4789.9,
+  "conditions": {
+    "c0": {
+      "n": 122342,
+      "mAP_macro": 0.7617229223251343,
+      "mAP_micro": 0.8508774042129517,
+      "head_mAP": 0.8659977316856384,
+      "medium_mAP": 0.789307177066803,
+      "tail_mAP": 0.5815913081169128
+    },
+    "c0.25_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.7456650733947754,
+      "mAP_micro": 0.8406135439872742,
+      "head_mAP": 0.8581706285476685,
+      "medium_mAP": 0.7743443846702576,
+      "tail_mAP": 0.554291844367981
+    },
+    "c0.50_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.723044216632843,
+      "mAP_micro": 0.8263425230979919,
+      "head_mAP": 0.8468409776687622,
+      "medium_mAP": 0.7535428404808044,
+      "tail_mAP": 0.5153763890266418
+    },
+    "c0.75_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.683059573173523,
+      "mAP_micro": 0.8011268973350525,
+      "head_mAP": 0.8253515362739563,
+      "medium_mAP": 0.7171356081962585,
+      "tail_mAP": 0.4470585286617279
+    },
+    "c1.00_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.5922541618347168,
+      "mAP_micro": 0.6436595916748047,
+      "head_mAP": 0.7647271752357483,
+      "medium_mAP": 0.6407859325408936,
+      "tail_mAP": 0.2863183319568634
+    },
+    "c0.25_missing": {
+      "n": 122342,
+      "mAP_macro": 0.7281622886657715,
+      "mAP_micro": 0.7847487330436707,
+      "head_mAP": 0.8524038791656494,
+      "medium_mAP": 0.7563665509223938,
+      "tail_mAP": 0.5263587832450867
+    },
+    "c0.50_missing": {
+      "n": 122342,
+      "mAP_macro": 0.6960724592208862,
+      "mAP_micro": 0.6962016820907593,
+      "head_mAP": 0.835418164730072,
+      "medium_mAP": 0.72245854139328,
+      "tail_mAP": 0.4841654598712921
+    },
+    "c0.75_missing": {
+      "n": 122342,
+      "mAP_macro": 0.6462351679801941,
+      "mAP_micro": 0.5918242335319519,
+      "head_mAP": 0.8082183599472046,
+      "medium_mAP": 0.6710739731788635,
+      "tail_mAP": 0.41594529151916504
+    },
+    "c1.00_missing": {
+      "n": 122342,
+      "mAP_macro": 0.5945706963539124,
+      "mAP_micro": 0.5747340321540833,
+      "head_mAP": 0.767055094242096,
+      "medium_mAP": 0.6435894966125488,
+      "tail_mAP": 0.28728458285331726
+    },
+    "absent": {
+      "n": 122342,
+      "mAP_macro": 0.6009804606437683,
+      "mAP_micro": 0.7490207552909851,
+      "head_mAP": 0.7720097303390503,
+      "medium_mAP": 0.6469324231147766,
+      "tail_mAP": 0.3035830855369568
+    },
+    "realcloud": {
+      "n": 1783,
+      "mAP_macro": 0.7141215205192566,
+      "mAP_micro": 0.8200622200965881,
+      "head_mAP": 0.8131368160247803,
+      "medium_mAP": 0.6771348118782043,
+      "tail_mAP": 0.7053903937339783,
+      "classes_scored": 17
+    }
+  },
+  "metric_note": "09/10/2026: macro / bucket mAP exclude classes with no positive in the scored set (AP undefined)."
+}

@@ -1,0 +1,35 @@
+{
+  "train": {
+    "n_rows": 237871,
+    "rows_complete": 237871,
+    "n_checked": 200,
+    "s2_max_abs_diff_dn": 0.0,
+    "s1_max_abs_diff_db": 0.015625,
+    "labels_identical": true
+  },
+  "val": {
+    "n_rows": 122342,
+    "rows_complete": 122342,
+    "n_checked": 200,
+    "s2_max_abs_diff_dn": 0.0,
+    "s1_max_abs_diff_db": 0.015625,
+    "labels_identical": true
+  },
+  "test": {
+    "n_rows": 119825,
+    "rows_complete": 119825,
+    "n_checked": 200,
+    "s2_max_abs_diff_dn": 0.0,
+    "s1_max_abs_diff_db": 0.015625,
+    "labels_identical": true
+  },
+  "cloudy": {
+    "n_rows": 8677,
+    "rows_complete": 8677,
+    "n_checked": 200,
+    "s2_max_abs_diff_dn": 0.0,
+    "s1_max_abs_diff_db": 0.015625,
+    "labels_identical": true
+  },
+  "pass": true
+}

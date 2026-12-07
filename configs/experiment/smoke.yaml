@@ -1,0 +1,40 @@
+# @package _global_
+# Minimal smoke test for the SpectralCLIP training pipeline.
+# Runs end-to-end against a tiny fraction of BigEarthNet val for a handful
+# of optimisation steps. Useful for catching wiring bugs without burning
+# a full epoch on the workstation.
+#
+# Usage:
+#   python scripts/train_spectralclip.py experiment=smoke
+#
+# The `# @package _global_` directive at the top is required so that the
+# `override /data`, `/model`, `/loss` entries here apply to the root
+# config groups rather than getting nested under `experiment.*`.
+defaults:
+  - override /data: bigearthnet_v2_smoke
+  - override /model: spectralclip_base
+  - override /loss: infonce
+  - _self_
+
+experiment_name: "smoke"
+wandb:
+  mode: offline
+
+trainer:
+  max_epochs: 1
+  max_steps: 5
+  gradient_accumulation_steps: 1
+  mixed_precision: fp32       # CPU-safe; bf16 needs CUDA
+  log_every_n_steps: 1
+  eval_every_n_epochs: 1
+  max_val_batches: 5          # smoke: don't iterate the full 122k val
+  monitor: val/mAP_macro
+  mode: max
+
+  optimizer:
+    lr: 1.0e-3
+    ctx_lr: 1.0e-3
+    scale_lr: 1.0e-4
+    backbone_lr: 1.0e-5
+    weight_decay: 0.05
+    betas: [0.9, 0.98]

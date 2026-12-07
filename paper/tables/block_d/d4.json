@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "D2/C1_ft/red_river/clear": {
+      "n": 468,
+      "group_f1": 0.7232821191154525,
+      "dominant_agree": 0.6495726495726496,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D2/C1_ft/red_river/cloudy": {
+      "n": 468,
+      "group_f1": 0.7356040564373897,
+      "dominant_agree": 0.6388888888888888,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D2/C1_ft/mekong/clear": {
+      "n": 486,
+      "group_f1": 0.8084411130707428,
+      "dominant_agree": 0.8333333333333334,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D2/C1_ft/mekong/cloudy": {
+      "n": 486,
+      "group_f1": 0.7602586713697824,
+      "dominant_agree": 0.5102880658436214,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D2/C1_ft/highlands/clear": {
+      "n": 486,
+      "group_f1": 0.6350088183421517,
+      "dominant_agree": 0.13580246913580246,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D2/C1_ft/highlands/cloudy": {
+      "n": 486,
+      "group_f1": 0.6424946110131294,
+      "dominant_agree": 0.18518518518518517,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D4/C1_ft/red_river/clear": {
+      "n": 468,
+      "group_f1": 0.7417853751187085,
+      "dominant_agree": 0.6538461538461539,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D4/C1_ft/red_river/cloudy": {
+      "n": 468,
+      "group_f1": 0.7402743861077195,
+      "dominant_agree": 0.6260683760683761,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D4/C1_ft/mekong/clear": {
+      "n": 486,
+      "group_f1": 0.7991818538114834,
+      "dominant_agree": 0.8271604938271605,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D4/C1_ft/mekong/cloudy": {
+      "n": 486,
+      "group_f1": 0.7548647854203411,
+      "dominant_agree": 0.49176954732510286,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D4/C1_ft/highlands/clear": {
+      "n": 486,
+      "group_f1": 0.6216931216931217,
+      "dominant_agree": 0.1111111111111111,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D4/C1_ft/highlands/cloudy": {
+      "n": 486,
+      "group_f1": 0.6321673525377229,
+      "dominant_agree": 0.17901234567901234,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    }
+  },
+  "tests": {
+    "H37/D4_minus_D2/clear/all/f1": {
+      "delta": -0.001605489417989419,
+      "ci_lo": -0.008120950761256882,
+      "ci_hi": 0.0044631405866042365,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    },
+    "H37/D4_minus_D2/clear/all/dominant": {
+      "delta": -0.009027777777777777,
+      "ci_lo": -0.019482710272183956,
+      "ci_hi": 0.0013508034792864502,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    },
+    "H37/D4_minus_D2/clear/highlands/f1": {
+      "delta": -0.013315696649029983,
+      "ci_lo": -0.02461517734665883,
+      "ci_hi": -0.003893792191205989,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H37/D4_minus_D2/clear/highlands/dominant": {
+      "delta": -0.024691358024691357,
+      "ci_lo": -0.0405982905982906,
+      "ci_hi": -0.0102880658436214,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H37/D4_minus_D2/cloudy/all/f1": {
+      "delta": -0.0037880291005290994,
+      "ci_lo": -0.009774404449694884,
+      "ci_hi": 0.001337506559097465,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    },
+    "H37/D4_minus_D2/cloudy/all/dominant": {
+      "delta": -0.0125,
+      "ci_lo": -0.02110797420478679,
+      "ci_hi": -0.0032934834479682136,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    },
+    "H37/D4_minus_D2/cloudy/highlands/f1": {
+      "delta": -0.010327258475406623,
+      "ci_lo": -0.023015873015873014,
+      "ci_hi": 0.0001658111916264095,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H37/D4_minus_D2/cloudy/highlands/dominant": {
+      "delta": -0.006172839506172839,
+      "ci_lo": -0.020833333333333332,
+      "ci_hi": 0.009259259259259259,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H37/D4_minus_majority/clear/f1": {
+      "delta": 0.02000055114638449,
+      "ci_lo": -0.04006814105156907,
+      "ci_hi": 0.08706216959104249,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    },
+    "H37/D4_minus_majority/clear/dominant": {
+      "delta": -0.34097222222222223,
+      "ci_lo": -0.4517031603436354,
+      "ci_hi": -0.23288538007416085,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    }
+  }
+}

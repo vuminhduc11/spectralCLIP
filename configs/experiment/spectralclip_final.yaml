@@ -1,0 +1,84 @@
+# @package _global_
+# SpectralCLIP-Final -- the headline run that combines the winning designs from
+# Ablation 1 (Contribution 2) and Ablation 2/2b (Contribution 3) on the FULL
+# reBEN training split.
+#
+#   Contribution 2 prompt  : cell-E Spectral-Text Prompt Learner
+#                            (spectral_short prompts, num_ctx=4, phrase init).
+#   Contribution 3 loss     : ASL + positive-only class-aware logit margin 0.5
+#                            (CB-ACL with beta=0 / class_aware_temperature off /
+#                            margin_mode=positive -- the configuration cell L
+#                            found best on full val).
+#   Backbone                : MS-CLIP image + text encoders FROZEN (Stage 1);
+#                            only ctx + logit_scale + loss temperature train.
+#
+# Data is fraction=1.0 (~238k train patches). The cosine LR schedule spans
+# trainer.max_epochs via configs/trainer/default.yaml's T_max=${trainer.max_epochs}.
+# Validation is the FULL 122,342-sample val split every 5 epochs (no cap), so
+# best.pt is selected on a representative metric, not the 6400-sample ablation
+# cap. Stop early when val/mAP_macro plateaus.
+#
+# Usage (workstation only):
+#   python scripts/train_spectralclip.py experiment=spectralclip_final
+
+defaults:
+  - override /data: bigearthnet_v2
+  - override /model: spectralclip_base
+  - override /loss: cb_acl
+  - _self_
+
+experiment_name: "spectralclip_final"
+
+data:
+  cfg:
+    fraction: 1.0                 # FULL train split
+    batch_size: 32                # matches the ablation regime; epoch wall-time
+                                   # is disk/image-bound, not batch-bound
+    num_workers: 8                # saturate disk on the cold first pass; later
+                                   # epochs should hit the OS page cache
+    pin_memory: true
+    shuffle: true
+    drop_last: true
+    normalize: false              # MS-CLIP applies its own per-band stats
+
+model:
+  prompt_learner:
+    num_ctx: 4
+    ctx_init_phrase: "a spectral satellite image of"
+    prompt_family: spectral_short
+    freeze_backbone: true
+    normalize_output: true
+
+loss:
+  beta: 0.0                       # CB OFF (Ablation 2 found it inert)
+  gamma_pos: 0.0
+  gamma_neg: 4.0                  # ASL ON (the dominant tail lever)
+  clip_neg: 0.05                  # ASL ON
+  base_temperature: 0.07
+  temperature_offset_scale: 0.0
+  learnable_temperature: true
+  class_aware_temperature: false  # class-aware TEMP OFF (it collapsed the tail)
+  margin_scale: 0.5               # class-aware logit margin (the redesign)
+  margin_mode: positive           # LDAM-style: positives only -> preserves micro
+
+trainer:
+  max_epochs: 25                  # cosine LR T_max follows this; stop early on plateau
+  gradient_accumulation_steps: 1
+  mixed_precision: bf16
+  grad_clip_norm: 1.0
+  eval_every_n_epochs: 5          # FULL-val checkpoint every 5 epochs
+  log_every_n_steps: 100
+  max_val_batches: -1             # full 122,342-sample val (no cap)
+  monitor: val/mAP_macro
+  mode: max
+
+  optimizer:
+    lr: 1.0e-4
+    ctx_lr: 5.0e-3
+    scale_lr: 1.0e-4
+    backbone_lr: 1.0e-5
+    weight_decay: 0.05
+    betas: [0.9, 0.98]
+
+wandb:
+  mode: offline

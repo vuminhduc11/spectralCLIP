@@ -1,0 +1,35 @@
+# SpectralCLIP main model: MS-CLIP image encoder (frozen by default) + the
+# Spectral-Text Prompt Learner (Contribution 2). Contribution 1 (Spectral
+# Patch Embedding) plugs in later by swapping `image_encoder.kind` to
+# "spectral_patch_embed".
+
+# How the trainer should build this model. Recognised kinds:
+#   spectralclip  -- the wrapper from src/spectralclip/models/spectralclip.py
+#   msclip_zs     -- the bare MS-CLIP baseline (no learnable prompts)
+kind: spectralclip
+
+# MS-CLIP backbone settings -- the trainer calls msclip_loader.load_msclip()
+# with these arguments. ibm-esa-geospatial/Llama3-MS-CLIP-base is the
+# 2026-05-23 HF identifier; change here if IBM rotates it again
+# (see project_windows_torch_fix memory note).
+backbone:
+  channels: 10
+  hf_repo: ibm-esa-geospatial/Llama3-MS-CLIP-base
+  hf_file: Llama3_MS_CLIP_weights.pt
+  base_model: ViT-B-16
+  freeze_image_encoder: true   # Stage 1 default; trainer can override per phase
+
+# Spectral-Text Prompt Learner -- the prompt_family selects which strings
+# feed into the placeholder-prefixed prompts.
+# Options: "rgb" (plain class names), "spectral_short", "spectral_long".
+prompt_learner:
+  num_ctx: 4
+  ctx_init_std: 0.02
+  ctx_init_phrase: null              # set to e.g. "a spectral satellite image of" for E-style init
+  freeze_backbone: true              # frozen CLIP text encoder during Stage 1
+  normalize_output: true
+  prompt_family: spectral_short
+
+# Top-level wrapper settings.
+logit_scale_init: 4.6052             # log(100), CLIP default
+learnable_logit_scale: true

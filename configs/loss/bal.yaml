@@ -1,0 +1,10 @@
+# Balanced Asymmetric Loss (LM-CLIP, Timmermann et al., IEEE Access 2025) --
+# competitor for Contribution 3. ASL with a positive focusing term and
+# max-logit normalisation.
+_target_: spectralclip.losses.competitors.BalancedAsymmetricLoss
+gamma_pos: 1.0
+gamma_neg: 4.0
+clip: 0.05
+base_temperature: 0.07
+learnable_temperature: true
+reduction: mean

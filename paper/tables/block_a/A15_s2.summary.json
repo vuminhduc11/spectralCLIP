@@ -1,0 +1,14 @@
+{
+  "tag": "A15_s2",
+  "cell": "A6",
+  "seed": 2,
+  "emb": "val_rgb_only",
+  "set": "val",
+  "only_split": null,
+  "n": 122342,
+  "mAP_macro": 0.6546586751937866,
+  "mAP_micro": 0.7546486854553223,
+  "head_mAP": 0.7876046299934387,
+  "medium_mAP": 0.6730121970176697,
+  "tail_mAP": 0.47124040126800537
+}

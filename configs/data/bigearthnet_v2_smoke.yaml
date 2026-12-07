@@ -1,0 +1,11 @@
+defaults:
+  - bigearthnet_v2
+  - _self_
+
+cfg:
+  fraction: 0.001
+  batch_size: 4
+  num_workers: 0
+  pin_memory: false
+  shuffle: false
+  drop_last: false

@@ -1,0 +1,158 @@
+{
+  "cell": "F2a",
+  "config": {
+    "mode": "late",
+    "radar": "A",
+    "dropout_p": 0.25,
+    "cloud_aug": true,
+    "align_lambda": 0.0,
+    "s2_trainable": true,
+    "grad_checkpointing": true,
+    "lr": {
+      "radar_embed": 0.0001
+    }
+  },
+  "loss": {
+    "_target_": "spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss",
+    "beta": 0.0,
+    "gamma_pos": 0.0,
+    "gamma_neg": 4.0,
+    "clip_neg": 0.05,
+    "base_temperature": 0.07,
+    "temperature_offset_scale": 0.0,
+    "learnable_temperature": true,
+    "class_aware_temperature": false,
+    "margin_scale": 0.5,
+    "margin_mode": "positive",
+    "reduction": "mean"
+  },
+  "train_log": [
+    {
+      "epoch": 1,
+      "loss": 0.12251598823745295,
+      "align": 0.0,
+      "alpha": 0.9795106132075472,
+      "seconds": 254.6
+    },
+    {
+      "epoch": 2,
+      "loss": 0.08631661339509841,
+      "align": 0.0,
+      "alpha": 0.9633907513477089,
+      "seconds": 459.9
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0779032758725782,
+      "align": 0.0,
+      "alpha": 0.9381633254716981,
+      "seconds": 665.6
+    },
+    {
+      "epoch": 4,
+      "loss": 0.07051610769929911,
+      "align": 0.0,
+      "alpha": 0.9224751516172507,
+      "seconds": 871.6
+    },
+    {
+      "epoch": 5,
+      "loss": 0.06506695860439556,
+      "align": 0.0,
+      "alpha": 0.9186004885444744,
+      "seconds": 1075.5
+    }
+  ],
+  "train_subset": 23787,
+  "train_seconds": 4656.4,
+  "conditions": {
+    "c0": {
+      "n": 122342,
+      "mAP_macro": 0.761244535446167,
+      "mAP_micro": 0.8514344692230225,
+      "head_mAP": 0.8662142753601074,
+      "medium_mAP": 0.7888306975364685,
+      "tail_mAP": 0.5804126858711243
+    },
+    "c0.25_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.7450448274612427,
+      "mAP_micro": 0.8411835432052612,
+      "head_mAP": 0.858392596244812,
+      "medium_mAP": 0.7724027037620544,
+      "tail_mAP": 0.5564631819725037
+    },
+    "c0.50_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.7192205190658569,
+      "mAP_micro": 0.8262235522270203,
+      "head_mAP": 0.8462464213371277,
+      "medium_mAP": 0.7498319745063782,
+      "tail_mAP": 0.5080128312110901
+    },
+    "c0.75_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.672804594039917,
+      "mAP_micro": 0.799312174320221,
+      "head_mAP": 0.8242040872573853,
+      "medium_mAP": 0.7078952193260193,
+      "tail_mAP": 0.4249061346054077
+    },
+    "c1.00_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.5671336054801941,
+      "mAP_micro": 0.619848370552063,
+      "head_mAP": 0.7681007385253906,
+      "medium_mAP": 0.6234320402145386,
+      "tail_mAP": 0.211345836520195
+    },
+    "c0.25_missing": {
+      "n": 122342,
+      "mAP_macro": 0.7267284989356995,
+      "mAP_micro": 0.7942057847976685,
+      "head_mAP": 0.8515740633010864,
+      "medium_mAP": 0.7548210620880127,
+      "tail_mAP": 0.5246283411979675
+    },
+    "c0.50_missing": {
+      "n": 122342,
+      "mAP_macro": 0.6859729290008545,
+      "mAP_micro": 0.7105071544647217,
+      "head_mAP": 0.8310544490814209,
+      "medium_mAP": 0.7140443921089172,
+      "tail_mAP": 0.4636949598789215
+    },
+    "c0.75_missing": {
+      "n": 122342,
+      "mAP_macro": 0.6168298125267029,
+      "mAP_micro": 0.5897200107574463,
+      "head_mAP": 0.7947278022766113,
+      "medium_mAP": 0.6437971591949463,
+      "tail_mAP": 0.36477160453796387
+    },
+    "c1.00_missing": {
+      "n": 122342,
+      "mAP_macro": 0.5713902711868286,
+      "mAP_micro": 0.5521509051322937,
+      "head_mAP": 0.7695524096488953,
+      "medium_mAP": 0.6254038214683533,
+      "tail_mAP": 0.2246907651424408
+    },
+    "absent": {
+      "n": 122342,
+      "mAP_macro": 0.577800452709198,
+      "mAP_micro": 0.7500407099723816,
+      "head_mAP": 0.7742637991905212,
+      "medium_mAP": 0.6336535811424255,
+      "tail_mAP": 0.22774074971675873
+    },
+    "realcloud": {
+      "n": 1783,
+      "mAP_macro": 0.6949613094329834,
+      "mAP_micro": 0.8112936019897461,
+      "head_mAP": 0.812857985496521,
+      "medium_mAP": 0.6550723314285278,
+      "tail_mAP": 0.6707292199134827
+    }
+  }
+}

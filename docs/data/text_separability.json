@@ -1,0 +1,157 @@
+{
+  "A0": {
+    "mean_off_diagonal_cos": 0.6149345636367798,
+    "max_off_diagonal_cos": 0.9336332678794861,
+    "closest_pairs": [
+      [
+        0.934,
+        "Broad-leaved forest",
+        "Mixed forest"
+      ],
+      [
+        0.907,
+        "Coniferous forest",
+        "Mixed forest"
+      ],
+      [
+        0.875,
+        "Inland wetlands",
+        "Coastal wetlands"
+      ],
+      [
+        0.868,
+        "Broad-leaved forest",
+        "Coniferous forest"
+      ],
+      [
+        0.84,
+        "Mixed forest",
+        "Transitional woodland, shrub"
+      ]
+    ]
+  },
+  "A0b": {
+    "mean_off_diagonal_cos": 0.6874064207077026,
+    "max_off_diagonal_cos": 0.9410002827644348,
+    "closest_pairs": [
+      [
+        0.941,
+        "Broad-leaved forest",
+        "Mixed forest"
+      ],
+      [
+        0.905,
+        "Coniferous forest",
+        "Mixed forest"
+      ],
+      [
+        0.892,
+        "Inland wetlands",
+        "Coastal wetlands"
+      ],
+      [
+        0.881,
+        "Broad-leaved forest",
+        "Coniferous forest"
+      ],
+      [
+        0.83,
+        "Permanent crops",
+        "Complex cultivation patterns"
+      ]
+    ]
+  },
+  "A1": {
+    "mean_off_diagonal_cos": 0.6801838278770447,
+    "max_off_diagonal_cos": 0.9480328559875488,
+    "closest_pairs": [
+      [
+        0.948,
+        "Broad-leaved forest",
+        "Mixed forest"
+      ],
+      [
+        0.933,
+        "Coniferous forest",
+        "Mixed forest"
+      ],
+      [
+        0.901,
+        "Broad-leaved forest",
+        "Coniferous forest"
+      ],
+      [
+        0.876,
+        "Inland wetlands",
+        "Coastal wetlands"
+      ],
+      [
+        0.835,
+        "Arable land",
+        "Permanent crops"
+      ]
+    ]
+  },
+  "A3": {
+    "mean_off_diagonal_cos": 0.160272017121315,
+    "max_off_diagonal_cos": 0.7541704177856445,
+    "closest_pairs": [
+      [
+        0.754,
+        "Coniferous forest",
+        "Mixed forest"
+      ],
+      [
+        0.638,
+        "Complex cultivation patterns",
+        "Land principally occupied by agriculture, with significant areas of natural vegetation"
+      ],
+      [
+        0.635,
+        "Complex cultivation patterns",
+        "Broad-leaved forest"
+      ],
+      [
+        0.586,
+        "Beaches, dunes, sands",
+        "Coastal wetlands"
+      ],
+      [
+        0.494,
+        "Moors, heathland and sclerophyllous vegetation",
+        "Beaches, dunes, sands"
+      ]
+    ]
+  },
+  "A6": {
+    "mean_off_diagonal_cos": 0.06846146285533905,
+    "max_off_diagonal_cos": 0.5583598613739014,
+    "closest_pairs": [
+      [
+        0.558,
+        "Coniferous forest",
+        "Mixed forest"
+      ],
+      [
+        0.513,
+        "Complex cultivation patterns",
+        "Broad-leaved forest"
+      ],
+      [
+        0.446,
+        "Complex cultivation patterns",
+        "Land principally occupied by agriculture, with significant areas of natural vegetation"
+      ],
+      [
+        0.404,
+        "Land principally occupied by agriculture, with significant areas of natural vegetation",
+        "Broad-leaved forest"
+      ],
+      [
+        0.321,
+        "Land principally occupied by agriculture, with significant areas of natural vegetation",
+        "Transitional woodland, shrub"
+      ]
+    ]
+  }
+}

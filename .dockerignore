@@ -1,0 +1,32 @@
+# Keep the build context small: ship only the package + packaging files.
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+
+# Large / generated / mounted at runtime
+outputs
+archive
+ckpts
+wandb
+multirun
+data
+datasets
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.tif
+*.tiff
+
+# Not needed in the backend image
+paper
+docs
+notebooks
+tests
+frontend
+*.log
+# configs/ is needed: the engine reads configs/experiment/block_{a,b}.yaml and configs/data/*.yaml (Dockerfile COPY)

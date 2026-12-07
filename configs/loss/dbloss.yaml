@@ -1,0 +1,17 @@
+# Distribution-Balanced Loss (Wu et al., ECCV 2020) -- competitor for
+# Contribution 3. Also stands in for CapNet (arxiv:2511.20641), whose loss is a
+# distribution-balanced focal loss. class_frequencies and train_num are filled
+# in by scripts/train_spectralclip.py from the train split.
+_target_: spectralclip.losses.competitors.DistributionBalancedLoss
+class_frequencies: null
+train_num: null
+map_alpha: 10.0
+map_beta: 0.2
+map_gamma: 0.1
+neg_scale: 5.0
+init_bias: 0.1
+focal_gamma: 2.0
+balance_param: 2.0
+base_temperature: 0.07
+learnable_temperature: true
+reduction: mean

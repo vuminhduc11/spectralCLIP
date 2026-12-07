@@ -1,0 +1,146 @@
+{
+  "tag": "A7_s0",
+  "cell": "A7",
+  "seed": 0,
+  "prompt_family": "mechanism",
+  "loss": {
+    "_target_": "spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss",
+    "beta": 0.0,
+    "gamma_pos": 0.0,
+    "gamma_neg": 0.0,
+    "clip_neg": 0.0,
+    "base_temperature": 0.07,
+    "temperature_offset_scale": 0.0,
+    "learnable_temperature": true,
+    "class_aware_temperature": false,
+    "margin_scale": 0.5,
+    "margin_mode": "positive",
+    "reduction": "mean"
+  },
+  "train": {
+    "epochs": 10,
+    "batch_size": 256,
+    "warmup_steps": 200,
+    "ctx_lr": 0.005,
+    "loss_lr": 0.0001,
+    "weight_decay": 0.05,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "amp": "bf16",
+    "selection": "last_epoch",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "n_val": 122342,
+  "mAP_macro": 0.6431196331977844,
+  "mAP_micro": 0.7679034471511841,
+  "head_mAP": 0.7901644110679626,
+  "medium_mAP": 0.6648623943328857,
+  "tail_mAP": 0.4362824559211731,
+  "per_class_AP": {
+    "Urban fabric": 0.7972462177276611,
+    "Industrial or commercial units": 0.5247026681900024,
+    "Arable land": 0.8963866233825684,
+    "Permanent crops": 0.5186284184455872,
+    "Pastures": 0.7712319493293762,
+    "Complex cultivation patterns": 0.6326306462287903,
+    "Land principally occupied by agriculture, with significant areas of natural vegetation": 0.6420598030090332,
+    "Agro-forestry areas": 0.7718413472175598,
+    "Broad-leaved forest": 0.7022550106048584,
+    "Coniferous forest": 0.8331740498542786,
+    "Mixed forest": 0.7929311990737915,
+    "Natural grassland and sparsely vegetated areas": 0.3748435378074646,
+    "Moors, heathland and sclerophyllous vegetation": 0.3133589029312134,
+    "Transitional woodland, shrub": 0.6381657123565674,
+    "Beaches, dunes, sands": 0.6508702039718628,
+    "Inland wetlands": 0.36913785338401794,
+    "Coastal wetlands": 0.2561980187892914,
+    "Inland waters": 0.7696514129638672,
+    "Marine waters": 0.9639595150947571
+  },
+  "split": {
+    "head": [
+      2,
+      9,
+      10,
+      13
+    ],
+    "medium": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      15,
+      17,
+      18
+    ],
+    "tail": [
+      1,
+      12,
+      14,
+      16
+    ]
+  },
+  "train_log": [
+    {
+      "epoch": 1,
+      "loss": 0.2778954112940379,
+      "seconds": 308.3
+    },
+    {
+      "epoch": 2,
+      "loss": 0.23881871191498025,
+      "seconds": 614.9
+    },
+    {
+      "epoch": 3,
+      "loss": 0.2347280441174851,
+      "seconds": 921.7
+    },
+    {
+      "epoch": 4,
+      "loss": 0.2317931394947871,
+      "seconds": 1217.9
+    },
+    {
+      "epoch": 5,
+      "loss": 0.2293963862184046,
+      "seconds": 1484.0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.2275659131092712,
+      "seconds": 1701.2
+    },
+    {
+      "epoch": 7,
+      "loss": 0.22608994982086034,
+      "seconds": 1863.9
+    },
+    {
+      "epoch": 8,
+      "loss": 0.22500235321896453,
+      "seconds": 2026.8
+    },
+    {
+      "epoch": 9,
+      "loss": 0.22424624146506655,
+      "seconds": 2261.0
+    },
+    {
+      "epoch": 10,
+      "loss": 0.22387079353994652,
+      "seconds": 2489.3
+    }
+  ],
+  "train_seconds": 2491.4
+}

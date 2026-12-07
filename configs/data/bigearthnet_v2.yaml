@@ -1,0 +1,15 @@
+_target_: spectralclip.data.bigearthnet_v2.BigEarthNetV2Module
+cfg:
+  _target_: spectralclip.data.bigearthnet_v2.BigEarthNetV2Config
+  data_root: null               # null -> resolved via SPECTRALCLIP_DATA_DIR
+  split: train
+  bands: s2                     # 12-band Sentinel-2 only (S1 added later for CROMA comparison)
+  fraction: 1.0                 # 0.001 on the laptop for smoke tests
+  image_size: 120
+  batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  shuffle: true
+  drop_last: true
+  normalize: true
+  seed: 42

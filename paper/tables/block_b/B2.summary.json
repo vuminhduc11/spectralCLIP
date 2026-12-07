@@ -1,0 +1,143 @@
+{
+  "cell": "B2",
+  "config": {
+    "mode": "early"
+  },
+  "loss": {
+    "_target_": "spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss",
+    "beta": 0.0,
+    "gamma_pos": 0.0,
+    "gamma_neg": 4.0,
+    "clip_neg": 0.05,
+    "base_temperature": 0.07,
+    "temperature_offset_scale": 0.0,
+    "learnable_temperature": true,
+    "class_aware_temperature": false,
+    "margin_scale": 0.5,
+    "margin_mode": "positive",
+    "reduction": "mean"
+  },
+  "train_log": [
+    {
+      "epoch": 1,
+      "loss": 0.11680260304652777,
+      "align": 0.0,
+      "alpha": 0.0,
+      "seconds": 182.6
+    },
+    {
+      "epoch": 2,
+      "loss": 0.09381960420756327,
+      "align": 0.0,
+      "alpha": 0.0,
+      "seconds": 310.5
+    },
+    {
+      "epoch": 3,
+      "loss": 0.08764903343752067,
+      "align": 0.0,
+      "alpha": 0.0,
+      "seconds": 442.7
+    },
+    {
+      "epoch": 4,
+      "loss": 0.08314098317346805,
+      "align": 0.0,
+      "alpha": 0.0,
+      "seconds": 571.0
+    },
+    {
+      "epoch": 5,
+      "loss": 0.07994506084372734,
+      "align": 0.0,
+      "alpha": 0.0,
+      "seconds": 699.3
+    }
+  ],
+  "train_subset": 23787,
+  "train_seconds": 4323.9,
+  "conditions": {
+    "c0": {
+      "n": 122342,
+      "mAP_macro": 0.6289728283882141,
+      "mAP_micro": 0.7805317640304565,
+      "head_mAP": 0.8120207190513611,
+      "medium_mAP": 0.6669930815696716,
+      "tail_mAP": 0.34136927127838135
+    },
+    "c0.25_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.4938652515411377,
+      "mAP_micro": 0.6015651226043701,
+      "head_mAP": 0.7505999803543091,
+      "medium_mAP": 0.523698627948761,
+      "tail_mAP": 0.15508870780467987
+    },
+    "c0.50_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.4117230176925659,
+      "mAP_micro": 0.5289756655693054,
+      "head_mAP": 0.7000448703765869,
+      "medium_mAP": 0.42881089448928833,
+      "tail_mAP": 0.07640957832336426
+    },
+    "c0.75_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.29478320479393005,
+      "mAP_micro": 0.38204193115234375,
+      "head_mAP": 0.522063672542572,
+      "medium_mAP": 0.3099658489227295,
+      "tail_mAP": 0.0257505364716053
+    },
+    "c1.00_cloud_like": {
+      "n": 122342,
+      "mAP_macro": 0.18123239278793335,
+      "mAP_micro": 0.14215457439422607,
+      "head_mAP": 0.33724525570869446,
+      "medium_mAP": 0.18430942296981812,
+      "tail_mAP": 0.01675768569111824
+    },
+    "c0.25_missing": {
+      "n": 122342,
+      "mAP_macro": 0.5953981280326843,
+      "mAP_micro": 0.74779212474823,
+      "head_mAP": 0.7826843857765198,
+      "medium_mAP": 0.6287021040916443,
+      "tail_mAP": 0.31652578711509705
+    },
+    "c0.50_missing": {
+      "n": 122342,
+      "mAP_macro": 0.5427365303039551,
+      "mAP_micro": 0.6816038489341736,
+      "head_mAP": 0.7366832494735718,
+      "medium_mAP": 0.5740760564804077,
+      "tail_mAP": 0.2626059651374817
+    },
+    "c0.75_missing": {
+      "n": 122342,
+      "mAP_macro": 0.45604845881462097,
+      "mAP_micro": 0.562165379524231,
+      "head_mAP": 0.6681930422782898,
+      "medium_mAP": 0.48394349217414856,
+      "tail_mAP": 0.16719254851341248
+    },
+    "c1.00_missing": {
+      "n": 122342,
+      "mAP_macro": 0.2863014340400696,
+      "mAP_micro": 0.31580114364624023,
+      "head_mAP": 0.5170673131942749,
+      "medium_mAP": 0.29835841059684753,
+      "tail_mAP": 0.02237880229949951
+    },
+    "realcloud": {
+      "n": 1783,
+      "mAP_macro": 0.5260226130485535,
+      "mAP_micro": 0.6811457276344299,
+      "head_mAP": 0.7324448823928833,
+      "medium_mAP": 0.5143210291862488,
+      "tail_mAP": 0.28979799151420593,
+      "classes_scored": 17
+    }
+  },
+  "metric_note": "09/10/2026: macro / bucket mAP exclude classes with no positive in the scored set (AP undefined)."
+}

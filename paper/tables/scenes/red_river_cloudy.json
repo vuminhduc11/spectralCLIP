@@ -1,0 +1,85 @@
+{
+  "scene": "red_river_cloudy",
+  "models": {
+    "C1_ft": {
+      "tiles": 468,
+      "tiles_s1_only": 0,
+      "agreement_with_clear_date": {
+        "cloud 0.0-0.1": {
+          "n": 2,
+          "dominant_agree": 1.0,
+          "label_f1": 0.7333333333333334
+        },
+        "cloud 0.1-0.5": {
+          "n": 13,
+          "dominant_agree": 0.9230769230769231,
+          "label_f1": 0.7882783882783883
+        },
+        "cloud 0.5-0.9": {
+          "n": 32,
+          "dominant_agree": 0.84375,
+          "label_f1": 0.839781746031746
+        },
+        "cloud 0.9-1.0": {
+          "n": 421,
+          "dominant_agree": 0.6935866983372921,
+          "label_f1": 0.7983090148173283
+        }
+      },
+      "excluded_reference_cloudy_tiles": 0,
+      "reference_dominant_share": {
+        "Urban fabric": 0.752,
+        "Arable land": 0.113,
+        "Inland waters": 0.096,
+        "Industrial or commercial units": 0.036,
+        "Permanent crops": 0.002
+      },
+      "majority_baseline_dominant_agree": 0.752,
+      "agreement_all": {
+        "n": 468,
+        "dominant_agree": 0.7115384615384616,
+        "label_f1": 0.8005884547551214
+      }
+    },
+    "R1_ft": {
+      "tiles": 468,
+      "tiles_s1_only": 0,
+      "agreement_with_clear_date": {
+        "cloud 0.0-0.1": {
+          "n": 2,
+          "dominant_agree": 0.5,
+          "label_f1": 0.8
+        },
+        "cloud 0.1-0.5": {
+          "n": 13,
+          "dominant_agree": 0.6153846153846154,
+          "label_f1": 0.7490842490842492
+        },
+        "cloud 0.5-0.9": {
+          "n": 32,
+          "dominant_agree": 0.59375,
+          "label_f1": 0.7777890512265513
+        },
+        "cloud 0.9-1.0": {
+          "n": 421,
+          "dominant_agree": 0.47030878859857483,
+          "label_f1": 0.5807940278249067
+        }
+      },
+      "excluded_reference_cloudy_tiles": 0,
+      "reference_dominant_share": {
+        "Urban fabric": 0.536,
+        "Arable land": 0.318,
+        "Inland waters": 0.096,
+        "Industrial or commercial units": 0.032,
+        "Complex cultivation patterns": 0.011
+      },
+      "majority_baseline_dominant_agree": 0.536,
+      "agreement_all": {
+        "n": 468,
+        "dominant_agree": 0.4829059829059829,
+        "label_f1": 0.5998752790419457
+      }
+    }
+  }
+}

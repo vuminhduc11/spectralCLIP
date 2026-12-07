@@ -1,0 +1,41 @@
+{
+  "name": "red_river_cloudy",
+  "bbox_wgs84": [
+    106.1,
+    20.25,
+    106.4,
+    20.45
+  ],
+  "s2_item": "S2B_MSIL2A_20240323T032519_R018_T48QXH_20240323T080725",
+  "s2_datetime": "2024-03-23T03:25:19.024000Z",
+  "s2_scene_cloud_cover": 79.044807,
+  "s2_processing_baseline": "05.10",
+  "s2_offset_removed": 1000,
+  "s2_items_mosaicked": [
+    "S2B_MSIL2A_20240323T032519_R018_T48QXH_20240323T080725"
+  ],
+  "s2_nodata_fraction": 0.0,
+  "s1_item": "S1A_IW_GRDH_1SDV_20240326T105809_20240326T105834_053152_067078_rtc",
+  "s1_datetime": "2024-03-26T10:58:21.777858Z",
+  "s1_items_mosaicked": [
+    [
+      "S1A_IW_GRDH_1SDV_20240326T105809_20240326T105834_053152_067078_rtc",
+      "2024-03-26T10:58:21.777858Z"
+    ],
+    [
+      "S1A_IW_GRDH_1SDV_20240319T110610_20240319T110635_053050_066C9B_rtc",
+      "2024-03-19T11:06:22.736821Z"
+    ]
+  ],
+  "s1_nodata_fraction": 0.0,
+  "s1_product": "sentinel-1-rtc (gamma0, terrain-flattened)",
+  "aoi_cloud_fraction_scl": 0.6504,
+  "aoi_shadow_fraction_scl": 0.303,
+  "grid": {
+    "crs": "EPSG:32648",
+    "width": 3149,
+    "height": 2239,
+    "pixel_m": 10
+  },
+  "caveat": "S1 RTC is gamma0 (reBEN uses sigma0); S2 harmonised to the pre-04.00 DN convention."
+}

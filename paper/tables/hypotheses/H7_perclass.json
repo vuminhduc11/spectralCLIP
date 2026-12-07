@@ -1,0 +1,97 @@
+[
+ {
+  "class": "Inland waters",
+  "AP_S2": 0.7827,
+  "AP_S1": 0.8723
+ },
+ {
+  "class": "Inland wetlands",
+  "AP_S2": 0.3769,
+  "AP_S1": 0.415
+ },
+ {
+  "class": "Moors, heathland and sclerophyllous vegetation",
+  "AP_S2": 0.2918,
+  "AP_S1": 0.3289
+ },
+ {
+  "class": "Broad-leaved forest",
+  "AP_S2": 0.7016,
+  "AP_S1": 0.7343
+ },
+ {
+  "class": "Complex cultivation patterns",
+  "AP_S2": 0.6311,
+  "AP_S1": 0.6601
+ },
+ {
+  "class": "Coniferous forest",
+  "AP_S2": 0.836,
+  "AP_S1": 0.8606
+ },
+ {
+  "class": "Mixed forest",
+  "AP_S2": 0.7894,
+  "AP_S1": 0.8069
+ },
+ {
+  "class": "Marine waters",
+  "AP_S2": 0.9606,
+  "AP_S1": 0.975
+ },
+ {
+  "class": "Land principally occupied by agriculture, with significant areas of natural vegetation",
+  "AP_S2": 0.6425,
+  "AP_S1": 0.6557
+ },
+ {
+  "class": "Pastures",
+  "AP_S2": 0.7661,
+  "AP_S1": 0.776
+ },
+ {
+  "class": "Transitional woodland, shrub",
+  "AP_S2": 0.6227,
+  "AP_S1": 0.6318
+ },
+ {
+  "class": "Urban fabric",
+  "AP_S2": 0.797,
+  "AP_S1": 0.7864
+ },
+ {
+  "class": "Arable land",
+  "AP_S2": 0.8929,
+  "AP_S1": 0.8807
+ },
+ {
+  "class": "Natural grassland and sparsely vegetated areas",
+  "AP_S2": 0.3635,
+  "AP_S1": 0.3464
+ },
+ {
+  "class": "Agro-forestry areas",
+  "AP_S2": 0.7895,
+  "AP_S1": 0.7408
+ },
+ {
+  "class": "Permanent crops",
+  "AP_S2": 0.4902,
+  "AP_S1": 0.4388
+ },
+ {
+  "class": "Industrial or commercial units",
+  "AP_S2": 0.5173,
+  "AP_S1": 0.4414
+ },
+ {
+  "class": "Coastal wetlands",
+  "AP_S2": 0.2254,
+  "AP_S1": 0.1299
+ },
+ {
+  "class": "Beaches, dunes, sands",
+  "AP_S2": 0.6638,
+  "AP_S1": 0.4861
+ }
+]

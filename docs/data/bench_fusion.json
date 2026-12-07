@@ -1,0 +1,30 @@
+{
+  "batch": 64,
+  "gpu": "NVIDIA RTX 4500 Ada Generation",
+  "results": {
+    "F1 (B2)": {
+      "cell": "B2",
+      "trainable_params_M": 2.4,
+      "train_step_s": 0.1834,
+      "train_peak_GiB": 4.64,
+      "infer_patches_per_s": 1077.8,
+      "infer_peak_GiB": 1.36
+    },
+    "F2 (B10)": {
+      "cell": "B10",
+      "trainable_params_M": 91.29,
+      "train_step_s": 1.1906,
+      "train_peak_GiB": 8.45,
+      "infer_patches_per_s": 202.1,
+      "infer_peak_GiB": 2.56
+    },
+    "F3 (B3)": {
+      "cell": "B3",
+      "trainable_params_M": 86.56,
+      "train_step_s": 0.3959,
+      "train_peak_GiB": 7.07,
+      "infer_patches_per_s": 421.3,
+      "infer_peak_GiB": 2.48
+    }
+  }
+}

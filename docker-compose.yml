@@ -1,0 +1,56 @@
+# SpectralCLIP Studio -- backend (FastAPI + model) + frontend (nginx SPA).
+#
+#   docker compose up --build
+#       open http://localhost:8080
+#
+# Requires an NVIDIA GPU + NVIDIA Container Toolkit on the host. To run on a
+# CPU-only host, delete the `deploy:` block of the backend service.
+#
+# The model is the final Sentinel-1 + Sentinel-2 model C1_ft (paper/tables/block_c/C1_ft.ckpt.pt, with
+# its calibrated C1_ft.thresholds.json); it and the prebuilt search index are mounted from the host (not
+# baked into the image). Prepare them once with:
+#   python scripts/spectralclip_cli.py calibrate --limit 20000
+#   python scripts/spectralclip_cli.py build-index --limit 1500 --out archive/s1s2
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      SPECTRALCLIP_CKPT: ${SPECTRALCLIP_CKPT:-paper/tables/block_c/C1_ft.ckpt.pt}
+      SPECTRALCLIP_CELL: ${SPECTRALCLIP_CELL:-C1_ft}
+      # Vietnam mode (8 WorldCover groups, Vietnamese names); set SPECTRALCLIP_HEAD= (empty) for the 19 reBEN classes
+      SPECTRALCLIP_HEAD: ${SPECTRALCLIP_HEAD-paper/tables/block_d/vn_head_C1_ft.pt}
+      SPECTRALCLIP_INDEX: ${SPECTRALCLIP_INDEX:-archive/reben,archive/vn}   # search archives (spectralclip_cli.py build-index --source reben|vn)
+    volumes:
+      - ./paper/tables/block_c:/app/paper/tables/block_c:ro   # final checkpoints + thresholds
+      - ./paper/tables/block_d:/app/paper/tables/block_d:ro   # Vietnam label head
+      # Scenes on the server, listed by GET /scenes and mapped by POST /map-scene without upload (large scenes)
+      - ${SPECTRALCLIP_DATA_DIR:-./data}/demo:/data/demo:ro
+      - ${SPECTRALCLIP_DATA_DIR:-./data}/scenes:/data/scenes:ro
+      - ./archive:/app/archive:ro          # prebuilt search index
+      - hf-cache:/root/.cache/huggingface  # MS-CLIP weights (downloaded once)
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"                        # optional: direct API access
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  hf-cache:

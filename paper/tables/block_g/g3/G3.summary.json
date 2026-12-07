@@ -1,0 +1,158 @@
+{
+  "cell": "G3",
+  "config": {
+    "mode": "late",
+    "radar": "A",
+    "dropout_p": 0.25,
+    "cloud_aug": true,
+    "align_lambda": 0.0,
+    "s2_trainable": true,
+    "grad_checkpointing": true,
+    "fraction": 1.0,
+    "eval_set": "test",
+    "init_from": "paper/tables/block_c/C1.ckpt.pt"
+  },
+  "loss": {
+    "_target_": "spectralclip.losses.cb_acl.ClassBalancedAsymmetricContrastiveLoss",
+    "beta": 0.0,
+    "gamma_pos": 0.0,
+    "gamma_neg": 4.0,
+    "clip_neg": 0.05,
+    "base_temperature": 0.07,
+    "temperature_offset_scale": 0.0,
+    "learnable_temperature": true,
+    "class_aware_temperature": false,
+    "margin_scale": 0.5,
+    "margin_mode": "positive",
+    "reduction": "mean"
+  },
+  "train_log": [
+    {
+      "epoch": 1,
+      "loss": 0.057646802714770205,
+      "align": 0.0,
+      "alpha": 0.39437777516146394,
+      "seconds": 2242.6
+    },
+    {
+      "epoch": 2,
+      "loss": 0.0488125729124965,
+      "align": 0.0,
+      "alpha": 0.3762803585844995,
+      "seconds": 4333.1
+    },
+    {
+      "epoch": 3,
+      "loss": 0.036325226609562035,
+      "align": 0.0,
+      "alpha": 0.3716855742061356,
+      "seconds": 6413.5
+    },
+    {
+      "epoch": 4,
+      "loss": 0.022870525749564666,
+      "align": 0.0,
+      "alpha": 0.37853254928013996,
+      "seconds": 8498.2
+    },
+    {
+      "epoch": 5,
+      "loss": 0.014236778861079144,
+      "align": 0.0,
+      "alpha": 0.3852644182252422,
+      "seconds": 10583.9
+    }
+  ],
+  "train_subset": 237871,
+  "train_seconds": 14494.5,
+  "conditions": {
+    "c0": {
+      "n": 119825,
+      "mAP_macro": 0.6371676921844482,
+      "mAP_micro": 0.806975781917572,
+      "head_mAP": 0.8471759557723999,
+      "medium_mAP": 0.6874183416366577,
+      "tail_mAP": 0.28897005319595337
+    },
+    "c0.25_cloud_like": {
+      "n": 119825,
+      "mAP_macro": 0.6279886364936829,
+      "mAP_micro": 0.79930180311203,
+      "head_mAP": 0.8400161266326904,
+      "medium_mAP": 0.6780863404273987,
+      "tail_mAP": 0.27819234132766724
+    },
+    "c0.50_cloud_like": {
+      "n": 119825,
+      "mAP_macro": 0.6193241477012634,
+      "mAP_micro": 0.7920656204223633,
+      "head_mAP": 0.8332993984222412,
+      "medium_mAP": 0.6688032746315002,
+      "tail_mAP": 0.26928138732910156
+    },
+    "c0.75_cloud_like": {
+      "n": 119825,
+      "mAP_macro": 0.609164297580719,
+      "mAP_micro": 0.7827180624008179,
+      "head_mAP": 0.8244929909706116,
+      "medium_mAP": 0.6572200655937195,
+      "tail_mAP": 0.2616819143295288
+    },
+    "c1.00_cloud_like": {
+      "n": 119825,
+      "mAP_macro": 0.5929533243179321,
+      "mAP_micro": 0.7594693899154663,
+      "head_mAP": 0.8086401224136353,
+      "medium_mAP": 0.6392845511436462,
+      "tail_mAP": 0.2498559206724167
+    },
+    "c0.25_missing": {
+      "n": 119825,
+      "mAP_macro": 0.6250343918800354,
+      "mAP_micro": 0.7959473133087158,
+      "head_mAP": 0.8368016481399536,
+      "medium_mAP": 0.6748735904693604,
+      "tail_mAP": 0.2762090861797333
+    },
+    "c0.50_missing": {
+      "n": 119825,
+      "mAP_macro": 0.6166990995407104,
+      "mAP_micro": 0.7874583005905151,
+      "head_mAP": 0.8294509649276733,
+      "medium_mAP": 0.6658448576927185,
+      "tail_mAP": 0.26879647374153137
+    },
+    "c0.75_missing": {
+      "n": 119825,
+      "mAP_macro": 0.6072599291801453,
+      "mAP_micro": 0.7779422402381897,
+      "head_mAP": 0.8216331005096436,
+      "medium_mAP": 0.6551252007484436,
+      "tail_mAP": 0.26125702261924744
+    },
+    "c1.00_missing": {
+      "n": 119825,
+      "mAP_macro": 0.5920957922935486,
+      "mAP_micro": 0.7486745715141296,
+      "head_mAP": 0.8078221082687378,
+      "medium_mAP": 0.6385253071784973,
+      "tail_mAP": 0.24868780374526978
+    },
+    "absent": {
+      "n": 119825,
+      "mAP_macro": 0.5949231386184692,
+      "mAP_micro": 0.7685173153877258,
+      "head_mAP": 0.8108973503112793,
+      "medium_mAP": 0.6410349011421204,
+      "tail_mAP": 0.252141535282135
+    },
+    "realcloud": {
+      "n": 1369,
+      "mAP_macro": 0.5920946002006531,
+      "mAP_micro": 0.7963385581970215,
+      "head_mAP": 0.8086849451065063,
+      "medium_mAP": 0.5178560018539429,
+      "tail_mAP": 0.5301066637039185
+    }
+  }
+}

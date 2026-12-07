@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpectralCLIP Studio</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=11"><!-- bump ?v= on every frontend change: browsers cache these -->
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SpectralCLIP&nbsp;Studio</h1>
+      <div class="sub">Phân tích lớp phủ Sentinel-2 đa phổ &mdash; tìm kiếm ngữ nghĩa &amp; lập bản đồ</div>
+    </div>
+    <div id="health" class="health">&bull; đang kết nối…</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="search">🔍 Tìm kiếm ngôn ngữ tự nhiên</button>
+    <button class="tab" data-tab="map">🗺️ Lập bản đồ từ GeoTIFF</button>
+  </nav>
+
+  <!-- SEARCH -->
+  <section id="search" class="panel active">
+    <div class="archive-row">
+      <label class="field">Tìm trong kho ảnh <select id="archive"><option>— đang tải —</option></select></label>
+      <div id="archive-info" class="archive-info"></div>
+    </div>
+    <details class="howto"><summary>Tìm kiếm này hoạt động thế nào?</summary>
+      Đây là <b>tìm kiếm không mẫu (zero-shot)</b> theo câu tiếng Anh tự do: câu được đặt vào khung
+      “A Sentinel-2 image of …” rồi mã hoá bằng bộ mã hoá văn bản của mô hình; mỗi ảnh trong kho đã được mã hoá sẵn
+      bằng mô hình hợp nhất S1 + S2. Kết quả là các ảnh có độ tương đồng cosin cao nhất với câu – mô hình
+      <b>không cần được huấn luyện</b> cho khái niệm đó. Độ tương đồng chỉ có nghĩa khi so giữa các ảnh với cùng một câu
+      (không phải xác suất). Mỗi thẻ ghi <b>nhãn tham chiếu</b> của ảnh và <b>nhãn mô hình dự đoán</b> để tự kiểm tra.
+      Đánh giá định lượng trên cảnh Việt Nam: giả thuyết H39 (mục 3.9a).
+    </details>
+    <form id="search-form">
+      <input id="q" placeholder="vd: coastal wetland near the sea / a lake surrounded by forest / dense urban buildings" autocomplete="off" autofocus>
+      <button>Tìm</button>
+    </form>
+    <div class="examples">Thử nhanh:
+      <a data-q="coastal wetland near the sea">coastal wetland</a>
+      <a data-q="a lake surrounded by forest">lake + forest</a>
+      <a data-q="dense urban buildings">urban</a>
+      <a data-q="agricultural fields in summer">farmland</a>
+      <a data-q="snow covered mountains">snow</a>
+      <a data-q="aquaculture ponds">ao nuôi</a>
+      <a data-q="a river">sông</a>
+    </div>
+    <div id="search-summary" class="hint"></div>
+    <div id="results" class="grid"></div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" class="panel">
+    <div class="maprow">
+      <div class="mapctrl">
+        <div class="src">
+          <label><input type="radio" name="src" value="server" checked> Cảnh có sẵn trên máy chủ</label>
+          <label><input type="radio" name="src" value="upload"> Tải lên từ máy</label>
+        </div>
+        <div id="src-server">
+          <select id="scene"><option value="">— đang tải danh sách… —</option></select>
+          <label class="chk"><input type="checkbox" id="use-s2" checked> Dùng ảnh quang học (Sentinel-2)</label>
+          <label class="chk"><input type="checkbox" id="use-s1" checked> Dùng ảnh radar (Sentinel-1)</label>
+          <div class="hint">Cả hai: mô hình hợp nhất. Chỉ S1: hợp nhất chạy bằng radar (mọi thời tiết). Chỉ S2: mô hình
+            chỉ quang học – tốt khi trời quang, không chống được mây.</div>
+        </div>
+        <div id="src-upload" hidden>
+          <div class="uprow">
+            <label class="upload" id="up-s1"><input type="file" id="tif-s1" accept=".tif,.tiff">
+              <span>Sentinel-1 (VV, VH) — tuỳ chọn…</span></label>
+            <button class="clear" data-for="tif-s1" title="Bỏ chọn">✕</button>
+          </div>
+          <div class="uprow">
+            <label class="upload" id="up-s2"><input type="file" id="tif-s2" accept=".tif,.tiff">
+              <span>Sentinel-2 12 băng — tuỳ chọn…</span></label>
+            <button class="clear" data-for="tif-s2" title="Bỏ chọn">✕</button>
+          </div>
+          <div class="hint">Tải lên hợp với cảnh nhỏ (≤ 300 MB). Cảnh lớn: đặt vào thư mục cảnh của máy chủ rồi chọn ở trên.</div>
+        </div>
+        <button id="run-map" disabled>Lập bản đồ</button>
+        <div id="map-status" class="status"></div>
+        <div id="acq" class="acq" hidden></div>
+        <div id="view" hidden>
+          <label class="field">Tô màu ô theo
+            <select id="color-mode">
+              <option value="dominant">Lớp trội</option>
+              <option value="class">Xác suất của một nhóm (đa nhãn)</option>
+              <option value="query">Câu tự do (zero-shot)</option>
+            </select>
+          </label>
+          <div id="mode-class" hidden><select id="color-class"></select></div>
+          <div id="mode-query" hidden>
+            <form id="query-form" class="qform"><input id="query" placeholder="tiếng Anh, vd: aquaculture ponds" autocomplete="off"><button>Tô màu</button></form>
+            <div class="examples">Thử: <a data-q="aquaculture ponds">ao nuôi</a> <a data-q="flooded rice paddies">lúa ngập</a>
+              <a data-q="rubber plantation">cao su</a> <a data-q="a river">sông</a> <a data-q="dense urban buildings">đô thị</a></div>
+            <div id="query-status" class="hint"></div>
+          </div>
+          <div class="hint">Đổi bản đồ nền, bật / tắt ảnh gốc và bản đồ lớp phủ, chỉnh độ đậm, ẩn từng nhóm lớp phủ: bảng
+            “Lớp &amp; chú giải” ở góc phải bản đồ. Nút ⛶ dưới nút phóng to để xem toàn màn hình.</div>
+          <div class="downloads">Tải bản đồ cho GIS:
+            <button type="button" id="dl-geojson" class="dl">⬇ GeoJSON</button>
+            <button type="button" id="dl-csv" class="dl">⬇ CSV</button></div>
+        </div>
+      </div>
+      <div id="leaflet"></div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>

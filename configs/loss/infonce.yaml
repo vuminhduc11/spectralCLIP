@@ -1,0 +1,4 @@
+_target_: spectralclip.losses.infonce.MultiLabelInfoNCE
+temperature: 0.07
+learnable_temperature: true
+reduction: mean

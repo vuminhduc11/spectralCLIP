@@ -1,0 +1,60 @@
+{
+  "tag": "A0_rgb",
+  "family": "msclip",
+  "set": "val",
+  "variant": "rgb_only",
+  "n_samples": 122342,
+  "mAP_macro": 0.2594231069087982,
+  "mAP_micro": 0.2644365429878235,
+  "head_mAP": 0.5136348009109497,
+  "medium_mAP": 0.22659634053707123,
+  "tail_mAP": 0.09548494964838028,
+  "per_class_AP": {
+    "Urban fabric": 0.21146157383918762,
+    "Industrial or commercial units": 0.22919023036956787,
+    "Arable land": 0.6479300260543823,
+    "Permanent crops": 0.0801708772778511,
+    "Pastures": 0.2824223041534424,
+    "Complex cultivation patterns": 0.25702235102653503,
+    "Land principally occupied by agriculture, with significant areas of natural vegetation": 0.3049803376197815,
+    "Agro-forestry areas": 0.07688597589731216,
+    "Broad-leaved forest": 0.35699400305747986,
+    "Coniferous forest": 0.5053743124008179,
+    "Mixed forest": 0.4920729398727417,
+    "Natural grassland and sparsely vegetated areas": 0.035459958016872406,
+    "Moors, heathland and sclerophyllous vegetation": 0.058115776628255844,
+    "Transitional woodland, shrub": 0.40916189551353455,
+    "Beaches, dunes, sands": 0.0852632150053978,
+    "Inland wetlands": 0.05873696133494377,
+    "Coastal wetlands": 0.009370574727654457,
+    "Inland waters": 0.2532435953617096,
+    "Marine waters": 0.5751818418502808
+  },
+  "split": {
+    "head": [
+      2,
+      9,
+      10,
+      13
+    ],
+    "medium": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      15,
+      17,
+      18
+    ],
+    "tail": [
+      1,
+      12,
+      14,
+      16
+    ]
+  }
+}

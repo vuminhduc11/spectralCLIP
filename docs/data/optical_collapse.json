@@ -1,0 +1,12 @@
+{
+  "clean": {
+    "n": 122342,
+    "total_variance": 0.4787357657327852,
+    "mean_vector_length": 0.7219863116896453
+  },
+  "c1.00_cloud_like": {
+    "n": 122342,
+    "total_variance": 0.0061275557278700835,
+    "mean_vector_length": 0.9969315143339229
+  }
+}

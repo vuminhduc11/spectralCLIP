@@ -1,0 +1,26 @@
+{
+  "cell": "C1_ft",
+  "n_val": 20000,
+  "criterion": "per-class F1-optimal on validation",
+  "thresholds": {
+    "Urban fabric": 0.75,
+    "Industrial or commercial units": 0.74,
+    "Arable land": 0.61,
+    "Permanent crops": 0.76,
+    "Pastures": 0.67,
+    "Complex cultivation patterns": 0.67,
+    "Land principally occupied by agriculture, with significant areas of natural vegetation": 0.64,
+    "Agro-forestry areas": 0.73,
+    "Broad-leaved forest": 0.68,
+    "Coniferous forest": 0.67,
+    "Mixed forest": 0.68,
+    "Natural grassland and sparsely vegetated areas": 0.74,
+    "Moors, heathland and sclerophyllous vegetation": 0.8200000000000001,
+    "Transitional woodland, shrub": 0.6,
+    "Beaches, dunes, sands": 0.9700000000000001,
+    "Inland wetlands": 0.77,
+    "Coastal wetlands": 0.67,
+    "Inland waters": 0.74,
+    "Marine waters": 0.79
+  }
+}

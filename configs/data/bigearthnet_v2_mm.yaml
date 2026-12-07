@@ -1,0 +1,51 @@
+# BigEarthNet v2.0 multi-modal: paired Sentinel-1 (VV, VH) + Sentinel-2 (12 band).
+# Samples are {"s1": (2,120,120), "s2": (12,120,120), "label": (19,)}.
+# The Sentinel-2-only config (bigearthnet_v2.yaml) yields {"image", "label"}
+# instead and stays on the torchgeo path so phase-1 numbers reproduce.
+_target_: spectralclip.data.bigearthnet_v2.BigEarthNetV2Module
+cfg:
+  _target_: spectralclip.data.bigearthnet_v2.BigEarthNetV2Config
+  data_root: null               # null -> resolved via SPECTRALCLIP_DATA_DIR
+  split: train
+  bands: all                    # S1 + S2, paired via metadata.parquet `s1_name`
+  fraction: 1.0                 # 0.001 on the laptop for smoke tests
+  image_size: 120
+  batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  shuffle: true
+  drop_last: true
+  normalize: true
+  seed: 42
+
+  # Sentinel-1 preprocessing. reBEN ships S1 as float32 sigma-nought ALREADY IN
+  # dB, so there is no log10 step anywhere — clip, then z-score. Channel order
+  # is frozen as (VV, VH).
+  #
+  # MEASURED on 20 000 random train patches (287 998 878 pixels per channel),
+  # task C2. Source of every number below:
+  #   src/spectralclip/data/_band_stats_bigearthnet_v2_s1.json -> clipped["p0.5_p99.5"]
+  #
+  # Clip bounds are the 0.5/99.5 percentiles — the WIDEST of the three
+  # candidates the stats script emits. Chosen deliberately: in SAR the extreme
+  # tails are class signal, not noise (open water sits near -31 dB VV, urban
+  # corner reflectors above -2 dB), so p1/p99 or p2/p98 would flatten exactly
+  # the classes the S1 branch exists to separate. p0.5/p99.5 still removes the
+  # true outliers, which reach +33 dB VV.
+  #
+  # These REPLACE the plan's provisional bounds (VV [-25, 0], VH [-30, -5]),
+  # which measurement showed were too tight at the bottom: >1 % of VV pixels
+  # fall below -29.5 dB and >1 % of VH below -33.8 dB, so a pure water patch
+  # would have been clipped flat.
+  s1_clip: [[-31.1523, -1.5820], [-35.0195, -8.4961]]   # VV, VH — dB
+  s1_mean: [-12.6300, -19.3371]                         # VV, VH — dB, post-clip
+  s1_std: [5.0556, 5.5409]
+
+  # Sentinel-2 normalisation. MEASURED on reBEN (same 20 000-patch pass as the S1
+  # numbers above), replacing the BigEarthNet v1 constants the phase-1 path still
+  # uses. The plan requires measured statistics rather than borrowed ones; the
+  # phase-1 Sentinel-2-only config keeps the old constants so its published
+  # results stay reproducible.
+  # Order: B01, B02, B03, B04, B05, B06, B07, B08, B8A, B09, B11, B12
+  s2_mean: [358.2793, 436.0873, 611.9627, 586.3704, 941.5327, 1771.2383, 2051.8229, 2195.5744, 2237.8309, 2243.8770, 1570.9260, 999.5089]
+  s2_std: [552.6326, 592.5569, 590.0144, 673.6391, 716.6879, 1081.8206, 1258.0468, 1366.8619, 1339.6416, 1293.7505, 1061.3625, 804.5133]

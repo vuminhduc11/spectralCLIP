@@ -1,0 +1,17 @@
+# MS-CLIP zero-shot baseline (Ablation 1 variant B). Same image encoder as
+# the SpectralCLIP main model but no learnable prompt context -- only the
+# plain "A satellite image of {class}." prompts.
+kind: msclip_zs
+
+backbone:
+  channels: 10
+  hf_repo: ibm-esa-geospatial/Llama3-MS-CLIP-base
+  hf_file: Llama3_MS_CLIP_weights.pt
+  base_model: ViT-B-16
+  freeze_image_encoder: true
+
+prompts:
+  prompt_family: rgb                 # bare class names -- the published MS-CLIP zero-shot recipe
+
+logit_scale_init: 4.6052
+learnable_logit_scale: false         # nothing to learn in the zero-shot baseline

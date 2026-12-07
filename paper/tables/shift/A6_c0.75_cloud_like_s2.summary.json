@@ -1,0 +1,14 @@
+{
+  "tag": "A6_c0.75_cloud_like_s2",
+  "cell": "A6",
+  "seed": 2,
+  "emb": "val_full_c0.75_cloud_like",
+  "set": "val",
+  "only_split": null,
+  "n": 122342,
+  "mAP_macro": 0.2749461531639099,
+  "mAP_micro": 0.2562335133552551,
+  "head_mAP": 0.4783517122268677,
+  "medium_mAP": 0.26899290084838867,
+  "tail_mAP": 0.08791214227676392
+}

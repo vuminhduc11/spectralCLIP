@@ -1,0 +1,85 @@
+{
+  "scene": "highlands_cloudy",
+  "models": {
+    "C1_ft": {
+      "tiles": 486,
+      "tiles_s1_only": 0,
+      "agreement_with_clear_date": {
+        "cloud 0.0-0.1": {
+          "n": 130,
+          "dominant_agree": 0.5769230769230769,
+          "label_f1": 0.4665567765567765
+        },
+        "cloud 0.1-0.5": {
+          "n": 157,
+          "dominant_agree": 0.5477707006369427,
+          "label_f1": 0.459510022885819
+        },
+        "cloud 0.5-0.9": {
+          "n": 78,
+          "dominant_agree": 0.5384615384615384,
+          "label_f1": 0.5375864875864875
+        },
+        "cloud 0.9-1.0": {
+          "n": 31,
+          "dominant_agree": 0.5483870967741935,
+          "label_f1": 0.4684075780849974
+        }
+      },
+      "excluded_reference_cloudy_tiles": 90,
+      "reference_dominant_share": {
+        "Urban fabric": 0.547,
+        "Permanent crops": 0.095,
+        "Broad-leaved forest": 0.088,
+        "Land principally occupied by agriculture, with significant areas of natural vegetation": 0.064,
+        "Arable land": 0.045
+      },
+      "majority_baseline_dominant_agree": 0.547,
+      "agreement_all": {
+        "n": 396,
+        "dominant_agree": 0.5555555555555556,
+        "label_f1": 0.4778985744894836
+      }
+    },
+    "R1_ft": {
+      "tiles": 486,
+      "tiles_s1_only": 0,
+      "agreement_with_clear_date": {
+        "cloud 0.0-0.1": {
+          "n": 130,
+          "dominant_agree": 0.4230769230769231,
+          "label_f1": 0.4518742368742368
+        },
+        "cloud 0.1-0.5": {
+          "n": 157,
+          "dominant_agree": 0.39490445859872614,
+          "label_f1": 0.4453341421494286
+        },
+        "cloud 0.5-0.9": {
+          "n": 78,
+          "dominant_agree": 0.3974358974358974,
+          "label_f1": 0.45715303215303205
+        },
+        "cloud 0.9-1.0": {
+          "n": 31,
+          "dominant_agree": 0.25806451612903225,
+          "label_f1": 0.30066564260112655
+        }
+      },
+      "excluded_reference_cloudy_tiles": 90,
+      "reference_dominant_share": {
+        "Urban fabric": 0.374,
+        "Permanent crops": 0.22,
+        "Complex cultivation patterns": 0.115,
+        "Land principally occupied by agriculture, with significant areas of natural vegetation": 0.074,
+        "Broad-leaved forest": 0.064
+      },
+      "majority_baseline_dominant_agree": 0.374,
+      "agreement_all": {
+        "n": 396,
+        "dominant_agree": 0.3939393939393939,
+        "label_f1": 0.4384840468173802
+      }
+    }
+  }
+}

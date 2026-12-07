@@ -1,0 +1,32 @@
+{
+  "cell": "C1_ft",
+  "n": 3000,
+  "cos_h1_h2_same_patch": 0.28125855326652527,
+  "cos_h1_h2_other_patch": 0.20763763785362244,
+  "per_embedding": {
+    "h2": {
+      "mAP_macro": 0.6823899149894714,
+      "mAP_micro": 0.8439033031463623,
+      "cos_to_positive_classes": 0.2134820520877838,
+      "cos_to_negative_classes": -0.0922834575176239
+    },
+    "h1": {
+      "mAP_macro": 0.6079512238502502,
+      "mAP_micro": 0.7630540132522583,
+      "cos_to_positive_classes": 0.2358962446451187,
+      "cos_to_negative_classes": -0.051586851477622986
+    },
+    "h": {
+      "mAP_macro": 0.711801290512085,
+      "mAP_micro": 0.8678568005561829,
+      "cos_to_positive_classes": 0.2855420410633087,
+      "cos_to_negative_classes": -0.0979902371764183
+    },
+    "absent": {
+      "mAP_macro": 0.6149423122406006,
+      "mAP_micro": 0.8052752017974854,
+      "cos_to_positive_classes": 0.21662870049476624,
+      "cos_to_negative_classes": -0.08252567052841187
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "definition": "Pre-registered in docs/plan/gia-thuyet-va-thi-nghiem.md (\"Khối D\"): 19 reBEN classes -> 8 WorldCover groups; tile\ntruth = groups covering >= 10 % of the tile; tile prediction = groups of the classes above their (reBEN-calibrated)\nthreshold, dominant group = group of the highest-probability class. Metrics: example-based F1 over groups and\ndominant-group agreement, against a constant prediction of the region's most frequent WorldCover dominant group.\nCIs: bootstrap over 6 x 6-tile spatial blocks, 1 000 resamples.",
+  "summary": {
+    "D0/C1_ft/red_river/clear": {
+      "n": 468,
+      "group_f1": 0.7919312169312169,
+      "dominant_agree": 0.2329059829059829,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D0/C1_ft/red_river/cloudy": {
+      "n": 468,
+      "group_f1": 0.7409493284493285,
+      "dominant_agree": 0.19017094017094016,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D0/C1_ft/mekong/clear": {
+      "n": 486,
+      "group_f1": 0.6045659416029787,
+      "dominant_agree": 0.5185185185185185,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D0/C1_ft/mekong/cloudy": {
+      "n": 486,
+      "group_f1": 0.5004213207916912,
+      "dominant_agree": 0.2736625514403292,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D0/C1_ft/highlands/clear": {
+      "n": 486,
+      "group_f1": 0.48238781109151474,
+      "dominant_agree": 0.20781893004115226,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D0/C1_ft/highlands/cloudy": {
+      "n": 486,
+      "group_f1": 0.5778071722516166,
+      "dominant_agree": 0.37037037037037035,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D0/R1_ft/red_river/clear": {
+      "n": 468,
+      "group_f1": 0.785224189390856,
+      "dominant_agree": 0.43162393162393164,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D0/R1_ft/red_river/cloudy": {
+      "n": 468,
+      "group_f1": 0.6481193189526523,
+      "dominant_agree": 0.30982905982905984,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D0/R1_ft/mekong/clear": {
+      "n": 486,
+      "group_f1": 0.6358906525573192,
+      "dominant_agree": 0.6728395061728395,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D0/R1_ft/mekong/cloudy": {
+      "n": 486,
+      "group_f1": 0.5556241426611798,
+      "dominant_agree": 0.4588477366255144,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D0/R1_ft/highlands/clear": {
+      "n": 486,
+      "group_f1": 0.38906525573192235,
+      "dominant_agree": 0.1337448559670782,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D0/R1_ft/highlands/cloudy": {
+      "n": 486,
+      "group_f1": 0.3598863413678229,
+      "dominant_agree": 0.1440329218106996,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D1/C1_ft/red_river/clear": {
+      "n": 468,
+      "group_f1": 0.788003663003663,
+      "dominant_agree": 0.3547008547008547,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D1/C1_ft/red_river/cloudy": {
+      "n": 468,
+      "group_f1": 0.746394654727988,
+      "dominant_agree": 0.1452991452991453,
+      "majority_f1": 0.5726495726495727,
+      "majority_dominant": 0.8012820512820513
+    },
+    "D1/C1_ft/mekong/clear": {
+      "n": 486,
+      "group_f1": 0.6391191456006271,
+      "dominant_agree": 0.720164609053498,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D1/C1_ft/mekong/cloudy": {
+      "n": 486,
+      "group_f1": 0.6076278659611993,
+      "dominant_agree": 0.5123456790123457,
+      "majority_f1": 0.7505486968449931,
+      "majority_dominant": 0.8950617283950617
+    },
+    "D1/C1_ft/highlands/clear": {
+      "n": 486,
+      "group_f1": 0.39897119341563786,
+      "dominant_agree": 0.13168724279835392,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    },
+    "D1/C1_ft/highlands/cloudy": {
+      "n": 486,
+      "group_f1": 0.5181559866745052,
+      "dominant_agree": 0.31893004115226337,
+      "majority_f1": 0.7739368998628258,
+      "majority_dominant": 0.911522633744856
+    }
+  },
+  "tests": {
+    "H23/C1_ft/red_river/f1_minus_majority": {
+      "delta": 0.2192816442816443,
+      "ci_lo": 0.16391989475068744,
+      "ci_hi": 0.26849653987611305,
+      "n_tiles": 468,
+      "n_blocks": 15
+    },
+    "H23/C1_ft/red_river/dominant_minus_majority": {
+      "delta": -0.5683760683760684,
+      "ci_lo": -0.7009146341463414,
+      "ci_hi": -0.4186991869918699,
+      "n_tiles": 468,
+      "n_blocks": 15
+    },
+    "H23/C1_ft/mekong/f1_minus_majority": {
+      "delta": -0.14598275524201448,
+      "ci_lo": -0.19739278365667254,
+      "ci_hi": -0.10017441700960221,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/C1_ft/mekong/dominant_minus_majority": {
+      "delta": -0.3765432098765432,
+      "ci_lo": -0.48416372721928275,
+      "ci_hi": -0.2939503205128205,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/C1_ft/highlands/f1_minus_majority": {
+      "delta": -0.291549088771311,
+      "ci_lo": -0.36751481126720587,
+      "ci_hi": -0.21536302175191063,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/C1_ft/highlands/dominant_minus_majority": {
+      "delta": -0.7037037037037037,
+      "ci_lo": -0.795651455026455,
+      "ci_hi": -0.6007826278659613,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/R1_ft/red_river/f1_minus_majority": {
+      "delta": 0.2125746167412834,
+      "ci_lo": 0.16091632791327917,
+      "ci_hi": 0.2590285468192445,
+      "n_tiles": 468,
+      "n_blocks": 15
+    },
+    "H23/R1_ft/red_river/dominant_minus_majority": {
+      "delta": -0.3696581196581197,
+      "ci_lo": -0.47226190476190477,
+      "ci_hi": -0.25213675213675213,
+      "n_tiles": 468,
+      "n_blocks": 15
+    },
+    "H23/R1_ft/mekong/f1_minus_majority": {
+      "delta": -0.11465804428767391,
+      "ci_lo": -0.15921314667842443,
+      "ci_hi": -0.06458636463844798,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/R1_ft/mekong/dominant_minus_majority": {
+      "delta": -0.2222222222222222,
+      "ci_lo": -0.3107197971781305,
+      "ci_hi": -0.15430911680911683,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/R1_ft/highlands/f1_minus_majority": {
+      "delta": -0.38487164413090336,
+      "ci_lo": -0.4603075396825397,
+      "ci_hi": -0.3107791772103366,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H23/R1_ft/highlands/dominant_minus_majority": {
+      "delta": -0.7777777777777778,
+      "ci_lo": -0.8641975308641975,
+      "ci_hi": -0.6872427983539094,
+      "n_tiles": 486,
+      "n_blocks": 15
+    },
+    "H24/f1_D1_minus_D0": {
+      "delta": 0.01781966490299823,
+      "ci_lo": -0.010969039864792968,
+      "ci_hi": 0.049419966366795826,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    },
+    "H24/dominant_D1_minus_D0": {
+      "delta": 0.04861111111111111,
+      "ci_lo": -0.0022443664965986388,
+      "ci_hi": 0.10230726252067715,
+      "n_tiles": 1440,
+      "n_blocks": 45
+    }
+  }
+}

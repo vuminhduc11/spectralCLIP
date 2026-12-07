@@ -1,0 +1,12 @@
+{
+  "python": "3.12.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch": "2.4.1+cu124",
+  "open_clip": "3.3.0",
+  "torchgeo": "0.10.1",
+  "numpy": "1.26.4",
+  "cuda": "12.4",
+  "gpu": "NVIDIA RTX 4500 Ada Generation",
+  "gpu_memory_gib": 24.0,
+  "ram_gib": "psutil not installed"
+}

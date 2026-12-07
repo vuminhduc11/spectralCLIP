@@ -1,0 +1,37 @@
+{
+  "name": "red_river_clear",
+  "bbox_wgs84": [
+    106.1,
+    20.25,
+    106.4,
+    20.45
+  ],
+  "s2_item": "S2A_MSIL2A_20231119T033031_R018_T48QXH_20241109T063310",
+  "s2_datetime": "2023-11-19T03:30:31.024000Z",
+  "s2_scene_cloud_cover": 0.004232,
+  "s2_processing_baseline": "05.10",
+  "s2_offset_removed": 1000,
+  "s2_items_mosaicked": [
+    "S2A_MSIL2A_20231119T033031_R018_T48QXH_20241109T063310"
+  ],
+  "s2_nodata_fraction": 0.0,
+  "s1_item": "S1A_IW_GRDH_1SDV_20231117T225118_20231117T225143_051263_062F32_rtc",
+  "s1_datetime": "2023-11-17T22:51:31.227716Z",
+  "s1_items_mosaicked": [
+    [
+      "S1A_IW_GRDH_1SDV_20231117T225118_20231117T225143_051263_062F32_rtc",
+      "2023-11-17T22:51:31.227716Z"
+    ]
+  ],
+  "s1_nodata_fraction": 0.0,
+  "s1_product": "sentinel-1-rtc (gamma0, terrain-flattened)",
+  "aoi_cloud_fraction_scl": 0.0,
+  "aoi_shadow_fraction_scl": 0.0,
+  "grid": {
+    "crs": "EPSG:32648",
+    "width": 3149,
+    "height": 2239,
+    "pixel_m": 10
+  },
+  "caveat": "S1 RTC is gamma0 (reBEN uses sigma0); S2 harmonised to the pre-04.00 DN convention."
+}

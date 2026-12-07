@@ -1,0 +1,14 @@
+{
+  "tag": "A6_c0.50_missing_s2",
+  "cell": "A6",
+  "seed": 2,
+  "emb": "val_full_c0.50_missing",
+  "set": "val",
+  "only_split": null,
+  "n": 122342,
+  "mAP_macro": 0.49302035570144653,
+  "mAP_micro": 0.46042847633361816,
+  "head_mAP": 0.7056547999382019,
+  "medium_mAP": 0.47636234760284424,
+  "tail_mAP": 0.32619526982307434
+}
